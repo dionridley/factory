@@ -1,0 +1,16 @@
+{
+  "name": "factory-local",
+  "metadata": {
+    "description": "Local marketplace for installing the draft factory plugin from this folder."
+  },
+  "owner": {
+    "name": "Dion Ridley"
+  },
+  "plugins": [
+    {
+      "name": "factory",
+      "source": "./",
+      "description": "Draft: implementation plans with per-phase gates, written phase results, and independent review agents."
+    }
+  ]
+}

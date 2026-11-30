@@ -1,0 +1,32 @@
+<!-- dr-init managed block: start -->
+## Project files
+
+```
+_project/
+  plans/draft/         plans being written or revised; not approved for work
+  plans/in_progress/   plans approved for work
+  plans/completed/     finished plans, kept as records
+  docs/                documentation written for this project
+  resources/           reference material, assets and other supporting files
+```
+
+Other folders under `_project/` are left as they are.
+
+## Working with plans
+
+1. **Never implement a plan that is in `draft/`.** Draft plans are for review and refinement only.
+2. **Only work on plans in `in_progress/`.** Check which folder a plan is in before starting.
+3. **If asked to work on a draft plan,** explain that it has to move to `in_progress/` first, offer to move it, and wait for explicit confirmation before moving anything.
+4. **Work outside an existing plan needs explicit permission.** If a request is not part of a plan, ask before acting. A question is a request for information, not permission to act.
+5. **Read the intent.** "Can you..." and "How would..." ask for information. "Please...", "Go ahead and..." and "Implement..." ask for action. When in doubt, ask.
+
+While carrying out a plan:
+
+- **Run an approved plan through to its last phase.** Do not stop between phases to report or to ask whether to continue. Stop only for a decision or a check that is the user's to make.
+- **Close every phase with the `dr-gate` skill** before starting the next one, loading it again for each phase. It runs the checks, any independent review, records the phase's Result in the plan and commits the phase.
+- **Work that comes up after the last phase has closed** goes into the plan as a follow-up phase and is closed the same way.
+- **Ship with the `dr-ship` skill.** Do not push a plan's branch or open its pull request by hand.
+- **Take dates from the environment,** never from memory.
+
+Commands: `/dr-plan` creates or changes a plan, `/dr-gate` closes a phase, `/dr-ship` ships a finished plan, and `/dr-init` sets up or refreshes this section.
+<!-- dr-init managed block: end -->

@@ -1,0 +1,117 @@
+# Working notes
+
+Draft successor to the `project-management` bundle in `dionridley/ai-tools` (cloned beside this folder as `ai-tools/`, read-only reference). Started 2026-11-27. `dr-plan`, `dr-gate` and both agents have been smoke-tested on a throwaway project (see `../smoke-logs/pass-criteria.md`); nothing has run on real work yet.
+
+## What is in this draft
+
+| File | What it is |
+|---|---|
+| `skills/dr-plan/` | Create, revise and answer questions in a plan. Replaces the old CREATE, REFINE and QUESTION RESOLUTION modes. |
+| `skills/dr-gate/` | Closes a phase: Definition of Done, independent review, written Result, commit. New. |
+| `skills/dr-init/` | Creates the `_project/` folders and writes one managed block into `AGENTS.md`; replaces the older plugin's sections when it finds them. |
+| `skills/dr-ship/` | Readiness check, ship report, close-out, push and pull request; asks only when something holds up shipping. Replaces the old `dr-ship` and `dr-plan`'s SUMMARY mode. |
+| `agents/phase-verifier.md` | Checks a phase's acceptance criteria against the repository. Replaces `plan-verifier`. |
+| `agents/code-reviewer.md` | Reviews the phase's changes for bugs, test quality and guideline departures. New. |
+
+## Agreed with the user
+
+All decided on 2026-11-27.
+
+**Scope**
+
+- **Harnesses.** Must work fully in Claude Code and ideally fully in Codex. Pi is not a design constraint; a later installer may adapt the skills for it.
+- **Names.** The skills keep the names `dr-plan` and `dr-gate`. The old `project-management` plugin is disabled in any project that uses this one.
+- **The general `AGENTS.md` rules stay** (no executing drafts, ask before acting outside a plan).
+- **Keep the organisation and the Retro.**
+
+**The gate**
+
+- **Per-phase gates stay.** Moving checks to ship time by default was rejected.
+- **Definition of Done runs on every phase.**
+- **A written phase Result replaces self-review and pre-scripted task and verification checkboxes.** The model chooses its tasks and tests, and records how each criterion was checked, what was not verified, deviations, and the review status. Reason: the user wants to audit the model's diligence without scripting its work.
+- **The gate lives in a separate `dr-gate` skill,** not copied into every plan. Each plan has a one-line note telling the executing model to close phases with it, and to stop if the skill is missing. Results are still recorded in the plan.
+- **One commit per closed phase,** on a branch created automatically if the work started on `main`. Nothing is pushed until shipping.
+
+**Review**
+
+- **Two independent agents in parallel,** reporting to the main agent, which decides what to do and records an outcome per finding. Test-quality checks belong to the code reviewer, not a third agent.
+- **Review cadence.** On significant phases and always on the final phase. The executing model may add a review based on the real change and may never drop a planned one.
+- **Reviewer model follows the session.** Opus when the session is on Opus or Fable, Sonnet for anything else. The agent files default to Opus and `dr-gate` passes `sonnet` otherwise.
+- **Review effort follows the session,** for both agents and for the built-in `/code-review`.
+- **Use both code reviewers.** `factory:code-reviewer` runs at every reviewed phase. At the final phase in Claude Code, `dr-gate` also runs the built-in `/code-review` over the whole plan's changes as a second, independently built reviewer.
+- **The main agent may overrule the reviewers,** including a failed criterion or a blocking finding. Each rejection is recorded in the Result with the reason, and rejected failures and blocking findings are listed for the user when the plan finishes.
+- **No fallback to self-review.** If the reviewers cannot be started, the model retries once and then asks the user.
+
+**Project setup**
+
+- **`dr-init` creates `_project/plans/` (draft, in_progress, completed), `_project/docs/` and `_project/resources/`.** `prd/` and `research/` wait until those skills are revisited; existing ones are left alone.
+- **If a root `CLAUDE.md` exists, `dr-init` offers to add an `@AGENTS.md` line to it** and nothing more. The old move-and-delete behaviour is gone.
+- **`dr-init` does not disable the old `project-management` plugin.** The user removes it from their own Claude configuration.
+
+**Follow-up work**
+
+- **Work after the last phase closes goes in as a follow-up phase** (`Phase N: Follow-up: ...`), added to the plan before any code changes and closed through the gate like any other phase. The findings it settles are marked `; resolved in Phase N`. Closed phases are not otherwise edited.
+
+**Shipping**
+
+- **The model may invoke `dr-ship`.** A plain "ship this" goes through the same checks and report as `/dr-ship`. Reason: with the skill explicit-only, a plain request made the model push by hand with no report.
+- **`dr-ship` does not ask for confirmation when nothing holds up shipping** (decided 2026-11-30). The request to ship is the approval; the report is printed and shipping proceeds. It still asks when something holds up shipping, and on `main` or `master`. Reason: on the first real run the user called `/dr-ship` and was then asked "Ship it?", which confirmed the same request twice.
+- **An approved plan runs to its last phase without the user** (decided 2026-11-30). `dr-gate` lists the only reasons to stop mid-plan; anything else that needs the user is collected and asked once at the end. Shipping remains a separate request.
+- **Any deferred finding that is not marked resolved holds up shipping,** whatever its severity, and keeps the plan in `in_progress/` at the final gate. A finding not worth acting on is rejected with a reason, not deferred.
+
+**The planner**
+
+- **The create flow is a description of a good plan, not a scripted procedure.** Keyword-based plan-type detection, the confirm prompt, slug rules and the fixed completion message are gone. The model picks the plan shape and states it; the four special shapes survive as guidance in `plan-shapes.md`.
+- **The model decides when `dr-plan` fires,** from the skill's description. There is no Trigger Validation check. Watch for misfires in testing.
+- **Planning effort is inherited from the session,** not forced to `max`.
+- **`dr-plan` reads the Learnings of the three most recent completed plans** and applies the relevant ones.
+- **Changing a plan keeps the guardrails only.** Kept: completed plans are not edited, a change summary and confirmation before overwriting, a backup when the file is not tracked by git, a warning when a change undoes closed work. Dropped: old-template detection and migration, `--no-confirm` parsing, the Refinement History section.
+- **Assumptions are a plain list** with "(unconfirmed)" marks.
+- **Plan files are named `YYYY-MM-DD-short-name.md`, not numbered** (decided 2026-11-29). The date is the day the plan was created, and changes to the day it was completed when the file moves to `completed/`. Reason: numbers collide when several people or agents write plans in one project at once, and completion dates still record the order plans finished in.
+
+## Drafted on my own judgment, not asked
+
+- **Built-in `/code-review` is called with no arguments.** The smoke test showed the model cannot tell its session's effort level, so "inherit" cannot be passed explicitly; with no level the built-in uses the level the user last chose. Its default scope on a plan branch is the whole plan.
+- **`dr-init` design.** One managed block between two marker comments, copied exactly from `references/agents-block.md`; "up to date" means the block matches that file, with no version numbers. All five of the old plan rules are carried over in substance, without the "STRICT ADHERENCE REQUIRED" banner. The block adds the gate, follow-up-phase and ship rules, which stay in context for the whole session. The model may invoke the skill; the old one was explicit-only.
+- **`/dr-ship` design.** Kept from the old skill: read-only preflight, a fixed report shape, the `main` guard, no merge or force-push, multi-line text passed through files, display fallback when a pull request cannot be created, and the squash-merge message format. New or changed, and not yet agreed:
+  - Phase commits already exist, so shipping normally commits nothing; only close-out edits to the plan file get a commit. Uncommitted changes are shown and never swept in.
+  - What holds up shipping: an unclosed phase, a review that could not run, an unticked success criterion, an open blocking question, a failing Definition of Done. Overruled findings and "Not verified" items are shown for information only.
+  - "Ship anyway" writes a dated `## Shipped with open items` section into the plan instead of tagging checkboxes.
+  - The Definition of Done is run once more before the report. The old `--verify` flag is gone, because the final phase is always reviewed.
+  - `/dr-ship summary` writes the pull request description and commit message without shipping.
+- **The built-in `/code-review` is not repeated for a follow-up phase** unless the change is substantial. The two agents still review it.
+- **Finding lines carry a severity word** (`[failed criterion]`, `[blocking]`, `[should fix]`, `[note]`) and a deferred finding is marked `; resolved in Phase N` when dealt with, so the ship report can tell what is open.
+- **The short name identifies a plan, not the date.** Because the date in the file name changes on completion, branches are `plan-[short-name]` and commits end in `(plan [short-name])`. `dr-plan` therefore requires the short name to be unique across `draft/`, `in_progress/` and `completed/`. The rename happens where the plan moves to `completed/`: in `dr-gate` part 7, or in `dr-ship` close-out if the plan is still in `in_progress/`. A plan brought back for a follow-up phase keeps its name and is re-dated when it completes again. Not yet tested; the smoke-test fixtures and checkers still use numbered plans.
+- **How the 2026-11-30 autonomy decision is written** (my wording, not yet tested). Mid-plan stops in `dr-gate`: the skill or reviewers unavailable after one retry, a check believed wrong, findings unresolved after two review rounds, an open Blocking question, or work the plan does not cover. User-only criteria and findings deferred to the user are recorded as waiting and asked together after the last review. `dr-plan` now prefers a check the model can run over a user-only criterion, marks any that remain `(needs the user)` and names them in its finish report. The `dr-init` block gained one line telling the model to run an approved plan through to its last phase, so existing projects need `/dr-init` again to refresh the block.
+- **Uncommitted changes do not make `dr-ship` ask** (my default; open with the user). They are listed in the report and again in the closing report as "Left out".
+- **The squash-merge message is shown as two fences, Title and Body.** On the first real run the single fence was pasted whole into GitHub's body box, so the merged commit repeats its title.
+- **Plugin name `factory`.** A placeholder; agent names are referenced as `factory:phase-verifier` and `factory:code-reviewer`, so a rename touches `dr-gate`.
+
+## Left out for now
+
+- Language guideline skills. The reviewer loads them if present and reports which it used. The old `react-19` skill and `mvp/references/conventions/elixir*.md` are starting material.
+- Codex agent definitions (`.codex/agents/*.toml`). Codex plugins cannot carry agents, so these need an installer step or generation from the Claude files. Decide then whether the Claude files are the source or both come from a neutral file.
+- Hooks, evals and fixtures.
+
+## To verify before relying on it
+
+- Whether the gate survives a long session. Across three smoke-test runs the model reloaded `dr-gate` for each phase once (run 3) and otherwise invoked it once and closed later phases from the instructions already in context. The gate was applied in full every time. Accepted for now; check on a real plan long enough for the context to be compacted.
+- Whether the reviewer model rule holds on an Opus or Fable session. On Sonnet the model passed `sonnet` correctly; it could not tell its effort level.
+- Whether a skill with `allowed-tools` still prompts for the Bash commands the gate runs.
+- Whether Codex gives a spawned agent a fresh context by default; the docs do not say.
+- Whether the built-in `/code-review` reads `AGENTS.md` (documented only for `CLAUDE.md`), whether it runs tests or builds (it starts alongside the verifier, which does), and which model it uses.
+- Whether a blocking hook can enforce the gate. No hook event marks a phase boundary.
+- Whether `claude plugin eval` suits testing the two agents with repeated runs.
+- The reviewers against the old verifier fixtures, which first need porting to the new plan shape.
+
+## Testing notes
+
+- **First real run, 2026-11-30** (`ai-practice-app`, React conversion, two phases, Fable session). Both phases closed with both reviewers, the built-in review ran at the final phase, branch and commit names followed the short-name rule, and the pull request was created through `gh`. Three things went wrong:
+  - The plugin dropped out of the session mid-run (`Unknown skill: factory:dr-gate`, and a later `/reload-plugins` reported 0 plugins). The model stopped as the plan's gate note says. Cause not established; the last command before it was `/reload-skills` run straight after `/reload-plugins`.
+  - The planner wrote a success criterion that only the user could confirm, so the final gate waited about ten minutes on a question.
+  - `dr-ship` asked "Ship it?" after an explicit `/dr-ship`.
+- The expected-result files in `smoke-logs/` (`ship-expected.md` and the checkers) describe the earlier behaviour: numbered plans and a question on the clean ship path.
+
+- Agent definitions load once per session. Start a fresh session after editing an agent file.
+- A test project's `AGENTS.md` still carries the old Task Completion Protocol, which tells the model to tick task checkboxes. It conflicts with the new plan shape and needs replacing in that project.
+- The old `project-management:plan-verifier` expects Tasks and Verification blocks. Do not point it at a new-shape plan.
