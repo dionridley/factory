@@ -1,5 +1,8 @@
 {
   "name": "factory",
   "version": "0.1.0",
-  "description": "Draft: implementation plans with per-phase gates, written phase results, and independent review agents."
+  "description": "Factory: implementation plans with per-phase gates, written phase results and independent review agents.",
+  "author": {
+    "name": "Dion Ridley"
+  }
 }

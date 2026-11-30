@@ -20,6 +20,7 @@ All decided on 2026-11-27.
 **Scope**
 
 - **Harnesses.** Must work fully in Claude Code and ideally fully in Codex. Pi is not a design constraint; a later installer may adapt the skills for it.
+- **The plugin is named Factory** (decided 2026-11-30), with the plugin id `factory`. Agent names are referenced as `factory:phase-verifier` and `factory:code-reviewer` in `dr-gate`.
 - **Names.** The skills keep the names `dr-plan` and `dr-gate`. The old `project-management` plugin is disabled in any project that uses this one.
 - **The general `AGENTS.md` rules stay** (no executing drafts, ask before acting outside a plan).
 - **Keep the organisation and the Retro.**
@@ -85,7 +86,7 @@ All decided on 2026-11-27.
 - **How the 2026-11-30 autonomy decision is written** (my wording, not yet tested). Mid-plan stops in `dr-gate`: the skill or reviewers unavailable after one retry, a check believed wrong, findings unresolved after two review rounds, an open Blocking question, or work the plan does not cover. User-only criteria and findings deferred to the user are recorded as waiting and asked together after the last review. `dr-plan` now prefers a check the model can run over a user-only criterion, marks any that remain `(needs the user)` and names them in its finish report. The `dr-init` block gained one line telling the model to run an approved plan through to its last phase, so existing projects need `/dr-init` again to refresh the block.
 - **Uncommitted changes do not make `dr-ship` ask** (my default; open with the user). They are listed in the report and again in the closing report as "Left out".
 - **The squash-merge message is shown as two fences, Title and Body.** On the first real run the single fence was pasted whole into GitHub's body box, so the merged commit repeats its title.
-- **Plugin name `factory`.** A placeholder; agent names are referenced as `factory:phase-verifier` and `factory:code-reviewer`, so a rename touches `dr-gate`.
+- **Marketplace name `factory`.** The plugin installs as `factory@factory`. The plugin id itself has to be lowercase, so "Factory" appears as the display name in the README and the descriptions.
 
 ## Left out for now
 

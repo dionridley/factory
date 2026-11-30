@@ -1,7 +1,7 @@
 {
-  "name": "factory-local",
+  "name": "factory",
   "metadata": {
-    "description": "Local marketplace for installing the draft factory plugin from this folder."
+    "description": "Factory: skills and agents for planning, gating and shipping work with coding agents."
   },
   "owner": {
     "name": "Dion Ridley"
@@ -10,7 +10,7 @@
     {
       "name": "factory",
       "source": "./",
-      "description": "Draft: implementation plans with per-phase gates, written phase results, and independent review agents."
+      "description": "Factory: implementation plans with per-phase gates, written phase results and independent review agents."
     }
   ]
 }

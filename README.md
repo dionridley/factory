@@ -1,0 +1,80 @@
+# Factory
+
+Factory is a Claude Code plugin for planned work with coding agents. You agree a plan with the model, the model carries it out phase by phase, and every phase is checked, independently reviewed where it matters, and written up in the plan before the next one starts.
+
+The aim is guardrails without ceremony. A plan states outcomes and acceptance criteria and leaves the steps to the model. In return, the model records how it checked each criterion, so you can audit the work afterwards without having scripted it.
+
+## Status
+
+Early draft, version 0.1.0. It has been run on throwaway projects and one real project. It is built for Claude Code first. Codex support is planned and not done.
+
+## What is in it
+
+| Skill | What it does |
+|---|---|
+| `/dr-init` | Sets up a project: creates the `_project/` folders and writes the plan rules into `AGENTS.md`. |
+| `/dr-plan` | Writes a plan file, changes one, or works through a plan's open questions. |
+| `/dr-gate` | Closes a phase: runs the plan's checks, runs independent review, writes the phase's Result into the plan and commits the phase. The model calls this itself while it works. |
+| `/dr-ship` | Ships a finished plan: checks it is ready, pushes the branch and opens a pull request written from the plan. |
+
+| Agent | What it does |
+|---|---|
+| `phase-verifier` | Checks a phase's acceptance criteria against the repository, with a fresh context. Reports only. |
+| `code-reviewer` | Reviews a phase's changes for bugs, test quality and departures from guidelines. Reports only. |
+
+## Install
+
+Load it for one session from a terminal:
+
+```
+claude --plugin-dir "path/to/factory"
+```
+
+Or install it, from inside Claude Code:
+
+```
+/plugin marketplace add path/to/factory
+/plugin install factory@factory
+```
+
+After editing a skill or agent, start a new session so the change is picked up.
+
+## How a plan runs
+
+1. **Set up the project once.** Run `/dr-init` in the project root and commit what it creates.
+2. **Write a plan.** Talk the work through with the model, then run `/dr-plan`. The plan is written to `_project/plans/draft/`.
+3. **Answer its questions.** Ask the model to go through the plan's open questions with you.
+4. **Approve it.** Ask the model to move the plan to `in_progress/` and start. Draft plans are never carried out.
+5. **Let it run.** The model works through every phase without you. It stops only for a decision or a check that is yours to make, and asks anything else once at the end.
+6. **Ship it.** Run `/dr-ship`, or say "ship this". You merge the pull request yourself.
+
+## What a project looks like
+
+```
+_project/
+  plans/draft/         plans being written or revised
+  plans/in_progress/   plans approved for work
+  plans/completed/     finished plans, kept as records
+  docs/                documentation written for the project
+  resources/           reference material and other supporting files
+```
+
+Plan files are named `YYYY-MM-DD-short-name.md`. The date is the day the plan was created, and changes to the day it was completed when the plan moves to `completed/`. The short name identifies the plan: its branch is `plan-short-name` and its commits end in `(plan short-name)`.
+
+## What the gate guarantees
+
+- **Checks run on every phase.** The plan's Definition of Done (tests, lint, typecheck) must pass before a phase closes.
+- **Every phase has a written Result.** It records what changed, how each criterion was checked, what could not be verified, and where the work departed from the plan.
+- **Risky phases and the final phase are reviewed independently.** Two agents review in parallel, and every finding is recorded with what was done about it. In Claude Code the final phase also gets the built-in code review.
+- **One commit per phase.** Nothing is pushed until you ship.
+- **Nothing ships with loose ends unnoticed.** An unresolved finding, an unmet criterion or a failing check holds up shipping until you decide.
+
+## Requirements
+
+- Claude Code
+- git
+- The GitHub CLI (`gh`), signed in, if you want `/dr-ship` to open pull requests. Without it, `/dr-ship` pushes the branch and shows the description for you to paste.
+
+## Working notes
+
+`NOTES.md` records the design decisions behind the plugin, what has been tested and what has not.
