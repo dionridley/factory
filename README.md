@@ -66,7 +66,7 @@ Plan files are named `YYYY-MM-DD-short-name.md`. The date is the day the plan wa
 - **Checks run on every phase.** The plan's Definition of Done (tests, lint, typecheck) must pass before a phase closes.
 - **Every phase has a written Result.** It records what changed, how each criterion was checked, what could not be verified, and where the work departed from the plan.
 - **Risky phases and the final phase are reviewed independently.** Two agents review in parallel, and every finding is recorded with what was done about it. In Claude Code the final phase also gets the built-in code review.
-- **One commit per phase.** Nothing is pushed until you ship.
+- **One commit per phase,** each with a short list of what changed, so a squash merge can build its message from them. Nothing is pushed until you ship.
 - **Nothing ships with loose ends unnoticed.** An unresolved finding, an unmet criterion or a failing check holds up shipping until you decide.
 
 ## Requirements

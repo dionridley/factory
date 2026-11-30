@@ -103,13 +103,13 @@ Nothing in part 4 needs a further approval. Do not ask again.
 - If the plan is still in `in_progress/`, move it to `_project/plans/completed/` with `git mv` and set its `Status` to completed. Change the date at the start of its file name to today's in the same `git mv` (`YYYY-MM-DD-[short-name].md`, with the short name unchanged). A plan that is already in `completed/` keeps the name it has.
 - Commit only the plan file, in one commit, with the message `Close out (plan [short-name])`. `git mv` has already staged the move, so stage the plan at its new path and nothing else; the old path no longer exists. If nothing changed, make no commit. If git ignores the plan file, edit and move it on disk and make no commit.
 
-**Write the description and the commit message** as described in `references/summary.md`.
+**Write the pull request description and its title** as described in `references/summary.md`.
 
-**Push.** Use `git push`, or `git push -u origin [branch]` when there is no upstream. With no remote, skip this and say so. If the push fails, show the error, skip the pull request, and still show the description and commit message so they are not lost.
+**Push.** Use `git push`, or `git push -u origin [branch]` when there is no upstream. With no remote, skip this and say so. If the push fails, show the error, skip the pull request, and still show the title and description so they are not lost.
 
 **Open or update the pull request.**
 
-- With a GitHub remote and `gh` signed in, create the pull request, or update the existing open one as the report said. Write the description to `.dr-ship-pr-body.tmp`, pass it with `--body-file`, and delete the file afterwards. The title is the commit message's first line only.
+- With a GitHub remote and `gh` signed in, create the pull request, or update the existing open one as the report said. Write the description to `.dr-ship-pr-body.tmp`, pass it with `--body-file`, and delete the file afterwards. The pull request's title is the title from `references/summary.md`; it becomes the first line of the squash-merge commit.
 - With a GitHub remote and no working `gh`, show the description and the compare link, `https://github.com/[owner]/[repo]/compare/[branch]?expand=1`.
 - With any other remote, or a pull request that is already merged or closed, show the description for the user to paste.
 - If a `gh` command fails, show the error and fall back to showing the description. The push has already succeeded; do not undo anything.
@@ -126,9 +126,9 @@ Open:    [n] items shipped open | none
 Left out: [n] uncommitted files, not in the pull request | nothing
 ```
 
-Then, only if no pull request was created or updated, the description inside one `~~~markdown` fence so that code blocks inside it survive copying.
+Then say what the squash merge will use, in one or two lines. The phase commits each carry a list of what changed, and the default squash-merge message is the pull request's title followed by those lists, so there is nothing to paste. If a commit in the COMMITS list of the report has no body, say so, because that phase will appear in the merge message as its subject line only. Do not print a separate commit message; `/dr-ship summary` writes one when the user wants it.
 
-Then, always, the message for the squash merge, in two `~~~` fences labelled Title and Body: the title line alone in the first, the `* ` lines in the second. The merge dialog has a separate box for each, and a single fence gets pasted whole into the body with the title repeated. That message is the main thing the user takes away.
+Only if no pull request was created or updated, show the title in one `~~~` fence and the description in a `~~~markdown` fence, so that code blocks inside it survive copying.
 
 ## Limits
 

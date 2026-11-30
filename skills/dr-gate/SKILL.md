@@ -2,7 +2,7 @@
 name: dr-gate
 description: Close a phase of an implementation plan in `_project/plans/in_progress/`. Runs the plan's Definition of Done, runs independent review where it is planned or warranted, and writes the phase's Result into the plan. Use at the end of every phase while executing a plan, before starting the next phase or calling the plan finished. Also load it before doing any further work on a plan whose phases are all closed, such as a fix requested before shipping.
 argument-hint: "[plan path] [phase number]"
-allowed-tools: Read Edit Grep Glob Agent
+allowed-tools: Read Write Edit Grep Glob Agent
 ---
 
 # Close a phase
@@ -107,7 +107,9 @@ Every closed phase gets one commit, so each phase has its own diff and its own p
 
 - **Refer to the plan by its short name.** That is the plan's file name without the date at the start and without `.md`: `2026-03-04-password-reset.md` is the plan `password-reset`. The date in the file name changes when the plan is completed, so it is never part of a branch name or a commit message.
 - **Work on a branch.** If you are on `main` or `master`, create a branch named `plan-[short-name]` first and tell the user. Uncommitted changes carry over.
-- **Commit this phase's changes and the plan file together,** with the message `Phase N: [phase name] (plan [short-name])`. The `(plan [short-name])` suffix is how the plan's commits are found later, so keep it exact. For the last phase, the commit also carries the Retro and the plan's move to `completed/` under its new name.
+- **Commit this phase's changes and the plan file together.** The subject line is `Phase N: [phase name] (plan [short-name])`. The `(plan [short-name])` suffix is how the plan's commits are found later, so keep it exact. For the last phase, the commit also carries the Retro and the plan's move to `completed/` under its new name.
+- **Give the commit a body that lists what changed.** After a blank line, write one line for each change that matters, starting with `- `, in the past tense, with no full stop. For example, `- Added a not-found page for unknown paths with a link home`. When the pull request is squash-merged, the default message is put together from these bodies, one phase after another, so they become the project's history. Write them for someone reading that history: what changed in the code and its behaviour. Leave out the plan file, the checks and the review; a fix that came out of review is described as the change it made. One or two lines is right for a small phase, and eight is the most for any phase.
+- **Pass the commit message through a file.** Stage first, then write the message to `.dr-gate-commit.tmp`, commit with `git commit -F .dr-gate-commit.tmp`, and delete the file straight away. Never stage that file. A message of more than one line given as a quoted argument is corrupted by shell quoting on some systems.
 - **Include the plan file even when it is new.** A plan that has never been committed is untracked, and it still belongs in this commit. Leave it out only if git ignores it (`git check-ignore` reports the path).
 - **Stage only what this phase changed.** Leave unrelated changes in the working tree alone.
 - **Do not push.** Pushing and opening a pull request belong to shipping.
