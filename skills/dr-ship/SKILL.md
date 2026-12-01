@@ -124,7 +124,12 @@ Branch:  [branch], [pushed to origin | not pushed: reason]
 PR:      [created URL | updated URL | not created: reason]
 Open:    [n] items shipped open | none
 Left out: [n] uncommitted files, not in the pull request | nothing
+
+LEFT OUT ([n] uncommitted)
+  [status] [path]
 ```
+
+Under LEFT OUT, name every uncommitted file, as the ship report's NOT INCLUDED block did: at most ten paths, then `(+[k] more)`. The user reads this report last and should not have to scroll back to learn which files stayed behind. Leave the block out when nothing is uncommitted.
 
 Then say what the squash merge will use, in one or two lines. The phase commits each carry a list of what changed, and the default squash-merge message is the pull request's title followed by those lists, so there is nothing to paste. If a commit in the COMMITS list of the report has no body, say so, because that phase will appear in the merge message as its subject line only. Do not print a separate commit message; `/dr-ship summary` writes one when the user wants it.
 

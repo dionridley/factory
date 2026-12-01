@@ -21,12 +21,12 @@ Use the file tools only. This skill runs no shell commands, makes no commits and
 Read what is there before deciding anything:
 
 - `AGENTS.md` at the project root: missing, or present with what in it.
-- Which of the five folders exist. Find out with the file-search tool, not by listing directories in a shell.
+- Which of the five folders exist, and which of them hold a `.gitkeep` file. Find out with the file-search tool, not by listing directories in a shell.
 - Whether `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` exist.
 
 ## 2. Work out the changes
 
-**Folders.** For each of the five that is missing, plan to create it by writing an empty `.gitkeep` file inside it, so that git keeps the folder.
+**Folders.** Every one of the five folders holds an empty `.gitkeep` file, so that git keeps the folder even when nothing else is in it. For each folder that has none, plan to write one. That creates a folder that is missing, and it adds the file to a folder that already exists, including one that already holds other files. Plans move out of `draft/` and `in_progress/`, so a folder with files in it today can be empty later. Leave an existing `.gitkeep` and everything else in the folder as it is.
 
 **`AGENTS.md`.** Read `references/agents-block.md`, then find which of these cases applies:
 
@@ -53,7 +53,7 @@ If you cannot find both ends outside fenced code blocks, do not guess. Tell the 
 
 If there is nothing to change, say the project is already set up and stop. Write nothing.
 
-Otherwise list what will happen: the folders to be created, what will change in `AGENTS.md` (created, block added, block refreshed, or older sections replaced, naming the older sections that will go), and the `CLAUDE.md` line if it applies. Then ask once whether to apply, using a structured question tool if one is available and plain text if not. Offer: apply, apply without the `CLAUDE.md` line (only when that line was proposed), or cancel.
+Otherwise list what will happen: the folders to be created, the existing folders that will gain a `.gitkeep`, what will change in `AGENTS.md` (created, block added, block refreshed, or older sections replaced, naming the older sections that will go), and the `CLAUDE.md` line if it applies. Then ask once whether to apply, using a structured question tool if one is available and plain text if not. Offer: apply, apply without the `CLAUDE.md` line (only when that line was proposed), or cancel.
 
 ## 4. Apply and report
 
