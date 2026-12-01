@@ -103,7 +103,7 @@ Nothing in part 4 needs a further approval. Do not ask again.
 - If the plan is still in `in_progress/`, move it to `_project/plans/completed/` with `git mv` and set its `Status` to completed. Change the date at the start of its file name to today's in the same `git mv` (`YYYY-MM-DD-[short-name].md`, with the short name unchanged). A plan that is already in `completed/` keeps the name it has.
 - Commit only the plan file, in one commit, with the message `Close out (plan [short-name])`. `git mv` has already staged the move, so stage the plan at its new path and nothing else; the old path no longer exists. If nothing changed, make no commit. If git ignores the plan file, edit and move it on disk and make no commit.
 
-**Write the pull request description and its title** as described in `references/summary.md`.
+**Write the pull request description, its title and the combined commit message** as described in `references/summary.md`.
 
 **Push.** Use `git push`, or `git push -u origin [branch]` when there is no upstream. With no remote, skip this and say so. If the push fails, show the error, skip the pull request, and still show the title and description so they are not lost.
 
@@ -131,9 +131,11 @@ LEFT OUT ([n] uncommitted)
 
 Under LEFT OUT, name every uncommitted file, as the ship report's NOT INCLUDED block did: at most ten paths, then `(+[k] more)`. The user reads this report last and should not have to scroll back to learn which files stayed behind. Leave the block out when nothing is uncommitted.
 
-Then say what the squash merge will use, in one or two lines. The phase commits each carry a list of what changed, and the default squash-merge message is the pull request's title followed by those lists, so there is nothing to paste. If a commit in the COMMITS list of the report has no body, say so, because that phase will appear in the merge message as its subject line only. Do not print a separate commit message; `/dr-ship summary` writes one when the user wants it.
+Then say what the squash merge will use by default, in one or two lines. The phase commits each carry a list of what changed, and the default squash-merge message is the pull request's title followed by those lists, so the user does not have to paste anything. If a commit in the COMMITS list of the report has no body, say so, because that phase will appear in the merge message as its subject line only.
 
-Only if no pull request was created or updated, show the title in one `~~~` fence and the description in a `~~~markdown` fence, so that code blocks inside it survive copying.
+Then always show the combined commit message from `references/summary.md`, under the heading `COMMIT MESSAGE (to paste if you prefer it to the default)`. Show its title in one `~~~` fence and its body in a second, each with a one-word label above it, because a merge dialog has a separate box for each. The user decides at merge time which message to use, so this is shown on every ship, whether or not a pull request was created.
+
+Only if no pull request was created or updated, also show the description in a `~~~markdown` fence, so that code blocks inside it survive copying.
 
 ## Limits
 

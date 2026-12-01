@@ -19,11 +19,11 @@ Use headings and short lists so it can be scanned. Use a table when changes fall
 
 Three to six words, imperative mood, no full stop. For example, `Add password reset by email`.
 
-It is the pull request's title, and so the first line of the squash-merge commit. The rest of that commit's message comes from the phase commits: each one carries a list of what changed, written when the phase closed, and the default squash-merge message puts those lists together. Shipping therefore writes no commit message of its own.
+It is the pull request's title, and so the first line of the squash-merge commit. By default the rest of that commit's message comes from the phase commits: each one carries a list of what changed, written when the phase closed, and the default squash-merge message puts those lists together.
 
-## Commit message, for `/dr-ship summary` only
+## Commit message
 
-When the user asks for a summary, also write one combined commit message, for a merge where the default will not do:
+Also write one combined commit message. It is shown at the end of every ship and by `/dr-ship summary`, as an alternative the user can paste into the merge dialog when they prefer it to the default:
 
 - **Title:** the title above.
 - **Body:** up to 20 lines, each starting with `* `, in the past tense, with no full stop. One line per change that matters, across the whole plan, with nothing listed twice. Do not pad to reach 20.
