@@ -45,7 +45,7 @@ After editing a skill or agent, start a new session so the change is picked up.
 2. **Write a plan.** Talk the work through with the model, then run `/dr-plan`. The plan is written to `_project/plans/draft/`.
 3. **Answer its questions.** Ask the model to go through the plan's open questions with you.
 4. **Approve it.** Ask the model to move the plan to `in_progress/` and start. Draft plans are never carried out.
-5. **Let it run.** The model works through every phase without you. It stops only for a decision or a check that is yours to make, and asks anything else once at the end.
+5. **Let it run.** The model works through every phase without you. It stops part-way only when it cannot go on without you, for example when it believes one of the plan's checks is wrong or the work goes beyond the plan. Anything only you can confirm, such as how a page looks, is collected and asked once at the end.
 6. **Ship it.** Run `/dr-ship`, or say "ship this". You merge the pull request yourself.
 
 ## What a project looks like
@@ -74,6 +74,10 @@ Plan files are named `YYYY-MM-DD-short-name.md`. The date is the day the plan wa
 - Claude Code
 - git
 - The GitHub CLI (`gh`), signed in, if you want `/dr-ship` to open pull requests. Without it, `/dr-ship` pushes the branch and shows the description for you to paste.
+
+## Running without interruptions
+
+A plan can only run unattended if Claude Code does not stop to ask permission for commands. The skills pre-approve the git and `gh` commands they run themselves, for both the Bash and the PowerShell tool. They cannot pre-approve your project's own test, lint and typecheck commands, because those differ in every project. Allow those in the project's Claude Code settings, or run in a permission mode that does not prompt for them.
 
 ## Working notes
 

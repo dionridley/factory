@@ -2,7 +2,45 @@
 name: dr-ship
 description: Ship a finished implementation plan. Checks the plan is ready, shows a ship report, then closes out the plan, pushes the branch and opens or updates a pull request with a description written from the plan. It asks before acting only when the report shows a problem. Use whenever the user asks to ship, publish or open a pull request for a plan, in any wording (for example /dr-ship, or "ship this"), instead of pushing by hand. Never use it on your own initiative.
 argument-hint: "[plan path] [summary]"
-allowed-tools: Read, Write, Edit, Glob, Grep, AskUserQuestion, Bash(git status:*), Bash(git log:*), Bash(git add:*), Bash(git commit:*), Bash(git push:*), Bash(git mv:*), Bash(git switch:*), Bash(git branch:*), Bash(git remote:*), Bash(git rev-parse:*), Bash(git check-ignore:*), Bash(gh auth status:*), Bash(gh pr view:*), Bash(gh pr create:*), Bash(gh pr edit:*), Bash(rm:*)
+allowed-tools:
+  - Read
+  - Write
+  - Edit
+  - Glob
+  - Grep
+  - AskUserQuestion
+  - Bash(git status *)
+  - Bash(git log *)
+  - Bash(git add *)
+  - Bash(git commit *)
+  - Bash(git push *)
+  - Bash(git mv *)
+  - Bash(git switch *)
+  - Bash(git branch *)
+  - Bash(git remote *)
+  - Bash(git rev-parse *)
+  - Bash(git check-ignore *)
+  - Bash(gh auth status *)
+  - Bash(gh pr view *)
+  - Bash(gh pr create *)
+  - Bash(gh pr edit *)
+  - Bash(rm .dr-ship-pr-body.tmp)
+  - PowerShell(git status *)
+  - PowerShell(git log *)
+  - PowerShell(git add *)
+  - PowerShell(git commit *)
+  - PowerShell(git push *)
+  - PowerShell(git mv *)
+  - PowerShell(git switch *)
+  - PowerShell(git branch *)
+  - PowerShell(git remote *)
+  - PowerShell(git rev-parse *)
+  - PowerShell(git check-ignore *)
+  - PowerShell(gh auth status *)
+  - PowerShell(gh pr view *)
+  - PowerShell(gh pr create *)
+  - PowerShell(gh pr edit *)
+  - PowerShell(rm .dr-ship-pr-body.tmp)
 ---
 
 # Ship a finished plan
@@ -109,7 +147,7 @@ Nothing in part 4 needs a further approval. Do not ask again.
 
 **Open or update the pull request.**
 
-- With a GitHub remote and `gh` signed in, create the pull request, or update the existing open one as the report said. Write the description to `.dr-ship-pr-body.tmp`, pass it with `--body-file`, and delete the file afterwards. The pull request's title is the title from `references/summary.md`; it becomes the first line of the squash-merge commit.
+- With a GitHub remote and `gh` signed in, create the pull request, or update the existing open one as the report said. Write the description to `.dr-ship-pr-body.tmp`, pass it with `--body-file`, and delete the file afterwards with `rm .dr-ship-pr-body.tmp`. The pull request's title is the title from `references/summary.md`.
 - With a GitHub remote and no working `gh`, show the description and the compare link, `https://github.com/[owner]/[repo]/compare/[branch]?expand=1`.
 - With any other remote, or a pull request that is already merged or closed, show the description for the user to paste.
 - If a `gh` command fails, show the error and fall back to showing the description. The push has already succeeded; do not undo anything.
@@ -131,7 +169,12 @@ LEFT OUT ([n] uncommitted)
 
 Under LEFT OUT, name every uncommitted file, as the ship report's NOT INCLUDED block did: at most ten paths, then `(+[k] more)`. The user reads this report last and should not have to scroll back to learn which files stayed behind. Leave the block out when nothing is uncommitted.
 
-Then say what the squash merge will use by default, in one or two lines. The phase commits each carry a list of what changed, and the default squash-merge message is the pull request's title followed by those lists, so the user does not have to paste anything. If a commit in the COMMITS list of the report has no body, say so, because that phase will appear in the merge message as its subject line only.
+Then say what the squash merge will use by default, in one or two lines. It depends on how many commits the branch now holds, counting the close-out commit:
+
+- **More than one commit.** GitHub's default is the pull request's title, followed by the phase commits' lists of what changed, so the user does not have to paste anything. If a commit in the COMMITS list of the report has no body, say so, because that phase will appear in the merge message as its subject line only.
+- **Exactly one commit.** GitHub's default title is that commit's own subject, `Phase 1: ... (plan [short-name])`, not the pull request's title. Tell the user to paste the Title below over it; the body, that commit's list, is fine as it is.
+
+These are GitHub's defaults, and a repository can be set to use something else. If the user says their merge dialog shows something different, the message below is the one to paste.
 
 Then always show the combined commit message from `references/summary.md`, under the heading `COMMIT MESSAGE (to paste if you prefer it to the default)`. Show its title in one `~~~` fence and its body in a second, each with a one-word label above it, because a merge dialog has a separate box for each. The user decides at merge time which message to use, so this is shown on every ship, whether or not a pull request was created.
 
@@ -141,5 +184,5 @@ Only if no pull request was created or updated, also show the description in a `
 
 - **Never merge.** The user merges the pull request.
 - **Never rewrite history, force-push or delete a branch.**
-- **The complete set of commands this skill runs** is the plan's Definition of Done commands and these: `git status`, `git log`, `git add`, `git commit`, `git push`, `git mv`, `git switch`, `git branch`, `git remote`, `git rev-parse`, `git check-ignore`, `gh auth status`, `gh pr view`, `gh pr create`, `gh pr edit`, and `rm` on this skill's own temporary files. Some tools enforce this list from the settings above and some do not; treat it as binding either way.
+- **The complete set of commands this skill runs** is the plan's Definition of Done commands and these: `git status`, `git log`, `git add`, `git commit`, `git push`, `git mv`, `git switch`, `git branch`, `git remote`, `git rev-parse`, `git check-ignore`, `gh auth status`, `gh pr view`, `gh pr create`, `gh pr edit`, and `rm .dr-ship-pr-body.tmp`. Run one command per call, in these forms: they are pre-approved in the settings above, and a different form may make the user approve it by hand. Some tools enforce this list and some do not; treat it as binding either way.
 - **Text of more than one line reaches `git` and `gh` only through a file** (`git commit -F`, `gh pr create --body-file`), never through a quoted argument or a heredoc. Shell quoting differs between systems and has corrupted text before. Stage before writing temporary files, and delete them straight after use.

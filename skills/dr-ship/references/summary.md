@@ -19,7 +19,7 @@ Use headings and short lists so it can be scanned. Use a table when changes fall
 
 Three to six words, imperative mood, no full stop. For example, `Add password reset by email`.
 
-It is the pull request's title, and so the first line of the squash-merge commit. By default the rest of that commit's message comes from the phase commits: each one carries a list of what changed, written when the phase closed, and the default squash-merge message puts those lists together.
+It is the pull request's title. When the branch holds more than one commit, GitHub also uses it by default as the first line of the squash-merge commit, and the rest of that commit's message comes from the phase commits: each one carries a list of what changed, written when the phase closed, and the default message puts those lists together. When the branch holds exactly one commit, GitHub's default first line is that commit's own subject instead, so the user pastes this title over it.
 
 ## Commit message
 

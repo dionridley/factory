@@ -22,7 +22,7 @@ Other folders under `_project/` are left as they are.
 
 While carrying out a plan:
 
-- **Run an approved plan through to its last phase.** Do not stop between phases to report or to ask whether to continue. Stop only for a decision or a check that is the user's to make.
+- **Run an approved plan through to its last phase.** Do not stop between phases to report or to ask whether to continue. A check that only the user can make, such as how something looks to them, does not stop the work: note it, carry on, and ask about all such checks together after the last phase. The `dr-gate` skill lists the few things that do stop a plan part-way.
 - **Close every phase with the `dr-gate` skill** before starting the next one, loading it again for each phase. It runs the checks, any independent review, records the phase's Result in the plan and commits the phase.
 - **Work that comes up after the last phase has closed** goes into the plan as a follow-up phase and is closed the same way.
 - **Ship with the `dr-ship` skill.** Do not push a plan's branch or open its pull request by hand.
