@@ -169,9 +169,9 @@ LEFT OUT ([n] uncommitted)
 
 Under LEFT OUT, name every uncommitted file, as the ship report's NOT INCLUDED block did: at most ten paths, then `(+[k] more)`. The user reads this report last and should not have to scroll back to learn which files stayed behind. Leave the block out when nothing is uncommitted.
 
-Then say what the squash merge will use by default, in one or two lines. It depends on how many commits the branch now holds, counting the close-out commit:
+Then say what the squash merge will use by default, in one or two lines. It depends on how many commits the pull request holds. Count every commit on the branch that is not on the default branch, including the close-out commit and commits pushed earlier, not only the ones this push sent:
 
-- **More than one commit.** GitHub's default is the pull request's title, followed by the phase commits' lists of what changed, so the user does not have to paste anything. If a commit in the COMMITS list of the report has no body, say so, because that phase will appear in the merge message as its subject line only.
+- **More than one commit.** GitHub's default is the pull request's title, followed by the phase commits' lists of what changed, so the user does not have to paste anything. If any phase commit among them has no body, say so, because that phase will appear in the merge message as its subject line only.
 - **Exactly one commit.** GitHub's default title is that commit's own subject, `Phase 1: ... (plan [short-name])`, not the pull request's title. Tell the user to paste the Title below over it; the body, that commit's list, is fine as it is.
 
 These are GitHub's defaults, and a repository can be set to use something else. If the user says their merge dialog shows something different, the message below is the one to paste.
