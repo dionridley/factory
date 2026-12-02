@@ -18,7 +18,7 @@ You will be asked for one of two things. Work out which from the request.
 
 ## Before anything else: check you can reach the web
 
-Research depends on searching the web and opening pages. If this session has no tool that can do both, stop and say so. Write nothing. Research written from memory, with a list of sources nobody opened, is a false record, and it is worse than no research because it looks checked.
+Research depends on searching the web and opening pages. Any means counts: a search tool, a fetch tool, a browser tool, or a sub-agent that fetches pages for you. If this session has no way to do both, stop and say so. Write nothing. Research written from memory, with a list of sources nobody opened, is a false record, and it is worse than no research because it looks checked.
 
 ## Agree an outline, once
 
