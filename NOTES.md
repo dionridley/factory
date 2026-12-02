@@ -1,6 +1,6 @@
 # Working notes
 
-Draft successor to the `project-management` bundle in `dionridley/ai-tools` (cloned beside this folder as `ai-tools/`, read-only reference). Started 2026-11-27. All four skills and both agents were smoke-tested on throwaway projects, and two plans have been run and shipped on a real project (see "Testing notes"). The smoke-test fixtures and logs live outside this repository and describe earlier behaviour.
+Draft successor to the `project-management` bundle in `dionridley/ai-tools` (cloned beside this folder as `ai-tools/`, read-only reference). Started 2026-11-27. All four skills and both agents were smoke-tested on throwaway projects, and two plans have been run and shipped on a real project (see "Testing notes"). The smoke-test fixtures and logs live outside this repository and describe earlier behaviour. `dr-research` was added on 2026-12-02 as a first draft and has not been run.
 
 ## What is in this draft
 
@@ -10,6 +10,7 @@ Draft successor to the `project-management` bundle in `dionridley/ai-tools` (clo
 | `skills/dr-gate/` | Closes a phase: Definition of Done, independent review, written Result, commit. New. |
 | `skills/dr-init/` | Creates the `_project/` folders and writes one managed block into `AGENTS.md`; replaces the older plugin's sections when it finds them. |
 | `skills/dr-ship/` | Readiness check, ship report, close-out, push and pull request; asks only when something holds up shipping. Replaces the old `dr-ship` and `dr-plan`'s SUMMARY mode. |
+| `skills/dr-research/` | Researches a topic and writes it up as linked HTML pages under `_project/research/`, or goes deeper on earlier research. Replaces the old `dr-research`. First draft, not run. |
 | `agents/phase-verifier.md` | Checks a phase's acceptance criteria against the repository. Replaces `plan-verifier`. |
 | `agents/code-reviewer.md` | Reviews the phase's changes for bugs, test quality and guideline departures. New. |
 
@@ -45,9 +46,9 @@ Decided on 2026-11-27 unless an entry gives another date.
 
 **Project setup**
 
-- **`dr-init` creates `_project/plans/` (draft, in_progress, completed), `_project/docs/` and `_project/resources/`.** `prd/` and `research/` wait until those skills are revisited; existing ones are left alone.
+- **`dr-init` creates `_project/plans/` (draft, in_progress, completed), `_project/docs/`, `_project/research/` and `_project/resources/`.** `research/` was added on 2026-12-02 with `dr-research`. `prd/` waits until that skill is revisited; an existing one is left alone.
 - **If a root `CLAUDE.md` exists, `dr-init` offers to add an `@AGENTS.md` line to it** and nothing more. The old move-and-delete behaviour is gone.
-- **All five folders always hold a `.gitkeep`** (decided 2026-12-01). `dr-init` adds the file to any of the five that lacks one, including a folder that already exists and holds files, so that a folder which empties out later stays in git. Not yet tested; the `init-tests` checker expects the earlier behaviour.
+- **Every folder `dr-init` manages always holds a `.gitkeep`** (decided 2026-12-01 for the five folders of that day; `research/` makes six). `dr-init` adds the file to any of them that lacks one, including a folder that already exists and holds files, so that a folder which empties out later stays in git. Not yet tested; the `init-tests` checker expects the earlier behaviour.
 - **The plan rules are written in a plain voice** (decided 2026-12-01). All five of the old rules are carried over in substance, without the "IMPORTANT" heading, the "STRICT ADHERENCE REQUIRED" banner or the capitals. If a real run shows the model ignoring a rule, strengthen that one rule.
 - **The model may invoke `dr-init`** (decided 2026-12-01); the old one was explicit-only. The skill shows its changes and asks before writing anything, which covers a mistaken start.
 - **`dr-init` does not disable the old `project-management` plugin.** The user removes it from their own Claude configuration.
@@ -76,7 +77,33 @@ Decided on 2026-11-27 unless an entry gives another date.
 - **Assumptions are a plain list** with "(unconfirmed)" marks.
 - **Plan files are named `YYYY-MM-DD-short-name.md`, not numbered** (decided 2026-11-29). The date is the day the plan was created, and changes to the day it was completed when the file moves to `completed/`. Reason: numbers collide when several people or agents write plans in one project at once, and completion dates still record the order plans finished in.
 
+**Output formats and research (`dr-research`)**
+
+Decided on 2026-12-01 and 2026-12-02, after research into the "HTML instead of markdown" debate and a measured sample.
+
+- **Plans stay markdown.** A plan is a working file that the model edits and re-reads all through a run. On a real shipped plan, 57% of the final file was written by the gate and shipping, not by planning.
+- **Research is written as HTML pages,** read in a browser. The user's good experience with HTML was with research reports.
+- **Diagrams in HTML are SVG, not Mermaid.**
+- **The look is the prototype's:** light and dark mode from the system setting, breadcrumbs, previous/up/next links, a contents rail beside long pages, cards, and hand-drawn diagrams. The user approved it on 2026-12-02 and may want to iterate on the design before the skill is finished.
+- **The brief is the user's own prompt for the dragons wiki:** research a topic thoroughly and organise it as a small site with index pages, tables of contents and navigation between pages and back to the index. The old skill's fixed report shape is what the user called outdated.
+- **Research lives in `_project/research/` only.**
+- **Research is sometimes added to later** ("sometimes we reprompt to go deeper"), so going deeper adds pages to the same folder.
+
 ## Drafted on my own judgment, not asked
+
+- **`dr-research` design** (first draft 2026-12-02; the user agreed the outline of it, the details are mine, and none of it has been run).
+  - *One stop.* The skill shows an outline (questions, pages, what is left out, the folder), asks once, and then works to the end. It asks through the structured question tool so that the turn does not end, because a skill's pre-approved tools are cleared at the user's next message. Whether that holds is not tested.
+  - *The model may invoke it.* I first proposed that only the user could start it, and the user did not rule on that. I changed it because a plain "go deeper on X" would otherwise not load the skill and the model would write pages freehand, which is the reason `dr-ship` stopped being explicit-only. The outline stop limits the cost of a misfire. Open for the user to reverse.
+  - *The shape follows the question.* One page for a narrow question, chapters in numbered folders for a broad topic. No fixed file set.
+  - *Each research folder carries its own `style.css`,* so a folder can be moved or shared whole. The skill reads `assets/style.css` and writes it unchanged with the file tools. I had told the user a shell copy; I changed it because a shell copy needs the skill's path and a broad `cp` grant on two shells, and `dr-init` already copies its block with the file tools. The cost is about 3,100 tokens per new folder.
+  - *The frame is fixed and the body is free.* `references/pages.md` gives the page frame, the class list and the diagram rules. Other people's experience was that fixed page styling with a freeform body is what survives, and that template-led HTML skills fail.
+  - *No scripts, nothing loaded from outside, images as links.* So there is no light/dark toggle button; the pages follow the system setting.
+  - *The contents rail lists a page's own sections only,* never other pages, so adding a page touches the new page, its chapter overview, the home page and its two neighbours.
+  - *Folder name `YYYY-MM-DD-short-name`,* as for plans. The date does not change when research is added to.
+  - *Kept from the old skill:* the refusal to write research without web access, a link at each claim, measured against estimated numbers, a section on what is missing, and, for research that feeds a decision, a check of the few claims the answer rests on.
+  - *Dropped from the old skill:* the Standard and Deep paths, the claim ledger, the fixed `index`/`findings`/`resources`/`recommendations` set, separate deep-dive folders, palette and width controls, repair mode, the corpus index page, versioned shared assets and the bundled scripts (3.9 MB).
+  - *Left out of the first version:* writing chapters in parallel with sub-agents.
+  - *Measured cost, from the prototype* (a stand-in tokenizer, and the pages were not word-for-word copies): text came to 1.5 to 1.7 times its markdown, each SVG to 388 to 1,085 tokens against 62 to 124 for the Mermaid or ASCII it replaced, and whole pages to 2.1 and 3 times.
 
 - **Built-in `/code-review` is called with no arguments.** The smoke test showed the model cannot tell its session's effort level, so "inherit" cannot be passed explicitly; with no level the built-in uses the level the user last chose. Its default scope on a plan branch is the whole plan.
 - **`dr-init` design.** One managed block between two marker comments, copied exactly from `references/agents-block.md`; "up to date" means the block matches that file, with no version numbers. The block adds the gate, follow-up-phase and ship rules, which stay in context for the whole session.
@@ -109,6 +136,9 @@ Decided on 2026-11-27 unless an entry gives another date.
 
 ## To verify before relying on it
 
+- `dr-research` end to end: it has not been run. In particular, whether asking through the question tool keeps the pre-approved tools for the rest of the run; whether the model copies the stylesheet without altering it; whether the description fires on "go deeper" and stays quiet on ordinary questions; and whether web search and page fetching prompt for permission despite being listed.
+- The research pages at phone and tablet widths, the contents rail while scrolling, and long pages in dark mode. The prototype was looked at in a browser at desktop width only.
+- SVG diagrams of the harder kinds. The prototype redrew a flow of 10 boxes and 14 arrows, a scale and a layout drawing. Class, sequence and Gantt diagrams have not been tried by hand.
 - Whether the gate survives a long session. Across three smoke-test runs the model reloaded `dr-gate` for each phase once (run 3) and otherwise invoked it once and closed later phases from the instructions already in context. The gate was applied in full every time. Accepted for now; check on a real plan long enough for the context to be compacted.
 - Whether the reviewer model rule holds on an Opus or Fable session. On Sonnet the model passed `sonnet` correctly; it could not tell its effort level.
 - Whether the pre-approved commands in `dr-gate` and `dr-ship` stop permission prompts on a real run, under both shell tools, and whether the grant survives the pause while background reviewers run.
@@ -127,6 +157,7 @@ Decided on 2026-11-27 unless an entry gives another date.
 - **Second real run, 2026-11-30** (`ai-practice-app`, plan `react-router-skills-page`, two phases). It shipped as pull request #2, with the "Left out" row and the Title and Body output as written. Its session log has not been read for stops. GitHub's default squash message was only the two phase subject lines, which led to the phase-commit bodies.
 - **Both real runs issued most git commands through the PowerShell tool,** not Bash (Windows, PowerShell as the primary shell). `Bash(...)` entries in a skill's `allowed-tools` do not cover those calls.
 - The expected-result files in `smoke-logs/` (`ship-expected.md` and the checkers) and the `init-tests` checker describe earlier behaviour: numbered plans, a question on the clean ship path, and a `.gitkeep` only in folders that `dr-init` creates.
+- **Cold-read test of `dr-research`'s page reference, 2026-12-02.** A fresh agent was given only `references/pages.md`, the stylesheet and one markdown page from the dragons wiki, and wrote the page as HTML without a browser. Rendered afterwards, the page matched the prototype's design, and its state diagram (10 states, 17 transitions) had no overlaps or crossed labels. The agent listed where the reference was silent; those gaps were then filled (kicker, a previous link equal to up, pages without sources, text widths, two-line boxes, bent and two-way arrows, arrow labels, start dots, the scroll rule). The filled-in reference has not been tested again, and the skill itself has not been run.
 - Agent definitions load once per session. Start a fresh session after editing an agent file.
 - A test project's `AGENTS.md` still carries the old Task Completion Protocol, which tells the model to tick task checkboxes. It conflicts with the new plan shape and needs replacing in that project.
 - The old `project-management:plan-verifier` expects Tasks and Verification blocks. Do not point it at a new-shape plan.

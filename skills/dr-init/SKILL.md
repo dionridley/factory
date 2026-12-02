@@ -1,18 +1,18 @@
 ---
 name: dr-init
-description: Set up a project for the dr-plan, dr-gate and dr-ship skills, or refresh an earlier setup. Creates the `_project/` folders and writes one managed section into AGENTS.md with the rules for working with plans. Use when the user asks to initialise, set up or update a project for these planning skills, for example with /dr-init.
+description: Set up a project for the dr-plan, dr-gate, dr-ship and dr-research skills, or refresh an earlier setup. Creates the `_project/` folders and writes one managed section into AGENTS.md with the rules for working with plans. Use when the user asks to initialise, set up or update a project for these skills, for example with /dr-init.
 argument-hint: "(none; run in the project root)"
 allowed-tools: Read Write Edit Glob Grep AskUserQuestion
 ---
 
-# Set up a project for plans
+# Set up a project for plans and research
 
-This skill prepares the current project for planned work. It makes two kinds of change, and it shows both to the user before making either:
+This skill prepares the current project for planned work and for research. It makes two kinds of change, and it shows both to the user before making either:
 
-- **Folders.** `_project/plans/draft/`, `_project/plans/in_progress/`, `_project/plans/completed/`, `_project/docs/` and `_project/resources/`.
+- **Folders.** `_project/plans/draft/`, `_project/plans/in_progress/`, `_project/plans/completed/`, `_project/docs/`, `_project/research/` and `_project/resources/`.
 - **One managed block in `AGENTS.md`.** The rules for working with plans, held between two marker comments. The block's text is `references/agents-block.md` (relative to this skill's directory), used exactly as it stands.
 
-Everything else in the project belongs to the user. Do not reword, reorder or tidy anything outside the managed block, and leave other folders under `_project/` and any existing plans alone.
+Everything else in the project belongs to the user. Do not reword, reorder or tidy anything outside the managed block, and leave other folders under `_project/`, any existing plans and any existing research alone.
 
 Use the file tools only. This skill runs no shell commands, makes no commits and deletes no files.
 
@@ -21,12 +21,12 @@ Use the file tools only. This skill runs no shell commands, makes no commits and
 Read what is there before deciding anything:
 
 - `AGENTS.md` at the project root: missing, or present with what in it.
-- Which of the five folders exist, and which of them hold a `.gitkeep` file. Find out with the file-search tool, not by listing directories in a shell.
+- Which of the six folders exist, and which of them hold a `.gitkeep` file. Find out with the file-search tool, not by listing directories in a shell.
 - Whether `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` exist.
 
 ## 2. Work out the changes
 
-**Folders.** Every one of the five folders holds an empty `.gitkeep` file, so that git keeps the folder even when nothing else is in it. For each folder that has none, plan to write one. That creates a folder that is missing, and it adds the file to a folder that already exists, including one that already holds other files. Plans move out of `draft/` and `in_progress/`, so a folder with files in it today can be empty later. Leave an existing `.gitkeep` and everything else in the folder as it is.
+**Folders.** Every one of the six folders holds an empty `.gitkeep` file, so that git keeps the folder even when nothing else is in it. For each folder that has none, plan to write one. That creates a folder that is missing, and it adds the file to a folder that already exists, including one that already holds other files. Plans move out of `draft/` and `in_progress/`, so a folder with files in it today can be empty later. Leave an existing `.gitkeep` and everything else in the folder as it is.
 
 **`AGENTS.md`.** Read `references/agents-block.md`, then find which of these cases applies:
 

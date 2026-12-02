@@ -6,7 +6,7 @@ The aim is guardrails without ceremony. A plan states outcomes and acceptance cr
 
 ## Status
 
-Early draft, version 0.1.0. It has been run on throwaway projects and one real project. It is built for Claude Code first. Codex support is planned and not done.
+Early draft, version 0.1.0. It has been run on throwaway projects and one real project. It is built for Claude Code first. Codex support is planned and not done. The research skill is a first draft and has not yet been run on a real topic.
 
 ## What is in it
 
@@ -16,6 +16,7 @@ Early draft, version 0.1.0. It has been run on throwaway projects and one real p
 | `/dr-plan` | Writes a plan file, changes one, or works through a plan's open questions. |
 | `/dr-gate` | Closes a phase: runs the plan's checks, runs independent review, writes the phase's Result into the plan and commits the phase. The model calls this itself while it works. |
 | `/dr-ship` | Ships a finished plan: checks it is ready, pushes the branch and opens a pull request written from the plan. |
+| `/dr-research` | Researches a topic on the web and writes it up as linked HTML pages you read in a browser, or goes deeper on earlier research. |
 
 | Agent | What it does |
 |---|---|
@@ -48,6 +49,16 @@ After editing a skill or agent, start a new session so the change is picked up.
 5. **Let it run.** The model works through every phase without you. It stops part-way only when it cannot go on without you, for example when it believes one of the plan's checks is wrong or the work goes beyond the plan. Anything only you can confirm, such as how a page looks, is collected and asked once at the end.
 6. **Ship it.** Run `/dr-ship`, or say "ship this". You merge the pull request yourself.
 
+## Research
+
+Run `/dr-research` with what you want to know. The model shows a short outline of the questions and pages it plans, asks once whether to go ahead, and then works to the end.
+
+The result is a folder under `_project/research/` that you open in a browser, starting at its `index.html`. A narrow question gets a page or two; a broad topic gets a home page, chapters, and links between pages and back to the home page. Pages are plain HTML with one stylesheet beside them: no scripts, nothing loaded from the internet, light and dark mode following your system, and diagrams drawn as SVG. A folder can be moved or shared as it is.
+
+Every claim that matters carries a link to its source, numbers are marked as measured or estimated, and the home page says what the research did not cover. To add to research later, point `/dr-research` at its folder and say what to go deeper on.
+
+Plans stay in markdown. They are working files that the model edits and re-reads all through a run, and markdown is cheaper and safer for that. Research is written for a person to read, which is where HTML pays for itself.
+
 ## What a project looks like
 
 ```
@@ -56,6 +67,7 @@ _project/
   plans/in_progress/   plans approved for work
   plans/completed/     finished plans, kept as records
   docs/                documentation written for the project
+  research/            research on a topic, as linked pages; open index.html
   resources/           reference material and other supporting files
 ```
 
@@ -74,6 +86,7 @@ Plan files are named `YYYY-MM-DD-short-name.md`. The date is the day the plan wa
 - Claude Code
 - git
 - The GitHub CLI (`gh`), signed in, if you want `/dr-ship` to open pull requests. Without it, `/dr-ship` pushes the branch and shows the description for you to paste.
+- Web search and page fetching, for `/dr-research`. It refuses to write research from memory.
 
 ## Running without interruptions
 

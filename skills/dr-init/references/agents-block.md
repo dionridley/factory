@@ -7,6 +7,7 @@ _project/
   plans/in_progress/   plans approved for work
   plans/completed/     finished plans, kept as records
   docs/                documentation written for this project
+  research/            research on a topic, written as linked pages; open its index.html
   resources/           reference material, assets and other supporting files
 ```
 
@@ -28,5 +29,5 @@ While carrying out a plan:
 - **Ship with the `dr-ship` skill.** Do not push a plan's branch or open its pull request by hand.
 - **Take dates from the environment,** never from memory.
 
-Commands: `/dr-plan` creates or changes a plan, `/dr-gate` closes a phase, `/dr-ship` ships a finished plan, and `/dr-init` sets up or refreshes this section.
+Commands: `/dr-plan` creates or changes a plan, `/dr-gate` closes a phase, `/dr-ship` ships a finished plan, `/dr-research` researches a topic or adds to earlier research, and `/dr-init` sets up or refreshes this section.
 <!-- dr-init managed block: end -->
