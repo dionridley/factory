@@ -1,6 +1,6 @@
 ---
 name: dr-research
-description: Research a topic on the web and write it up as a small site of linked HTML pages under `_project/research/`, or go deeper on research that is already there. Use when the user asks for research to be written up or kept (for example with /dr-research), or asks to extend, deepen or correct research in `_project/research/`. Not for a question that can be answered in the conversation.
+description: Research a topic on the web and write it up as a small site of linked HTML pages under `_project/research/`, or go deeper on research that is already there. Use when the user asks for research to be written up or kept (for example with /dr-research), or asks to extend, deepen or correct research in `_project/research/`. When the user asks you to research something and does not say whether to keep it, do not load this skill or start searching yet: first ask whether they want formal research written up with this skill, or an answer in the conversation. Not for a quick question or a lookup.
 argument-hint: "[what to research] | [research folder + what to go deeper on]"
 allowed-tools: Read Write Edit Glob Grep AskUserQuestion WebSearch WebFetch
 ---
@@ -32,6 +32,8 @@ Then show a short outline as ordinary output:
 - **The folder** it will be written to.
 
 Ask once whether to go ahead, with a structured question tool if one is available and plain text if not. Offer: go ahead, adjust, or cancel. Asking through the tool keeps this in the same turn, so the work that follows is not interrupted by permission prompts.
+
+If the user asked in plain words only for something to be researched, with no word about writing it up, and has not since chosen the write-up, offer a fourth choice in the same question: answer in the conversation instead. On that choice, write no pages and answer there. A user who typed the command has chosen the write-up.
 
 This is the only planned stop. After the user agrees, work through to the end without reporting progress or asking whether to continue. Disagreement between sources, surprises and gaps are things to write down, not reasons to stop. Stop part-way only if the premise turns out to be wrong: the thing does not exist, or the question rests on a misunderstanding that changes what should be researched.
 
