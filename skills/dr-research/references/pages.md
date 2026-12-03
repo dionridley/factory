@@ -74,14 +74,14 @@ Keep the parts in this order: `crumbs`, `header.page`, `toc`, `main`, `pager`, `
 
 - **Kicker.** `Chapter 2 · Page 1 of 7` on a page inside a chapter, counting the chapter's pages and not its overview; `Chapter 2` on a chapter overview; `Page 1 of 4` in research without chapters.
 - **Breadcrumb.** Every page except the home page has one. It lists the pages above this one, each as a link, and ends with this page's title as plain text.
-- **Contents rail (`nav.toc`).** Include it on a page with four or more sections and leave it out otherwise. It lists this page's own `<h2>` sections only. It never lists other pages, so adding a page to the research does not mean editing every existing page.
+- **Contents rail (`nav.toc`).** Include it on a page with four or more sections, the home page included, and leave it out otherwise. It lists this page's own `<h2>` sections only. It never lists other pages, so adding a page to the research does not mean editing every existing page.
 - **TL;DR.** Any page with a takeaway opens `<main>` with one. An overview page that only introduces its chapter does not need one.
 - **Pager.** Previous and next follow the reading order through the whole research, across chapter boundaries. Leave out the link that does not exist: the first page has no previous, the last has no next. When previous and up would be the same page, as on the first page of a chapter, keep up and leave out previous. The home page has no pager.
 - **Sources.** Every page that states facts from outside sources ends `<main>` with its own list. A reader checks a claim on the page where they read it. A page that cites nothing, such as a chapter overview, has no sources section; do not invent one.
 
 ## The home page
 
-`index.html` at the top of the research folder. It has no breadcrumb and no pager, and its `kicker` reads `Research`. After the header it carries, in this order:
+`index.html` at the top of the research folder. It has no breadcrumb and no pager, and its `kicker` reads `Research`. After the header, and the contents rail if it has one, it carries in this order:
 
 1. **The answer,** when the research was asked as a question or feeds a decision: a `tldr` block whose label is `Answer`, giving the answer, how sure it is, and what would change it.
 2. **What this research is for,** in a paragraph: the question as the user put it, and what was left out of scope.
@@ -98,8 +98,9 @@ Keep the parts in this order: `crumbs`, `header.page`, `toc`, `main`, `pager`, `
    ```
 
    For research without chapters, the pages as cards (see below).
-4. **Gaps.** What was not covered, what could not be verified, and where sources disagreed.
-5. **Changes,** once the research has been added to or corrected: a dated list, newest first.
+4. **The claims the answer rests on,** when the research feeds a decision: a table with one row for each claim, saying whether it held against a second source or rests on a single one.
+5. **Gaps.** What was not covered, what could not be verified, what was read only through summaries, and where sources disagreed.
+6. **Changes,** once the research has been added to or corrected: a dated list, newest first.
 
 A chapter's own `index.html` introduces the chapter and lists its pages as numbered cards:
 
@@ -124,7 +125,6 @@ A chapter's own `index.html` introduces the chapter and lists its pages as numbe
 | `big` | `span` in a card | A large value at the top of a card, such as `50%` |
 | `chapter` | `section` | One chapter in the home page's contents |
 | `checklist` | `ul` | Items shown with empty boxes |
-| `scroll` | `figure` | Lets a wide diagram scroll sideways on a narrow screen |
 | `sources` | `ul` | The page's list of sources |
 | `pager` | `nav` | Previous, up and next links |
 | `foot` | `p` | The dated line at the bottom |
@@ -154,8 +154,9 @@ Diagrams are inline SVG, drawn by hand, inside a `<figure>`:
 </figure>
 ```
 
-- **Set `width` to the viewBox width.** The diagram then shows at its drawn size and shrinks on a narrow screen. Without `width` it stretches to fill the column and the text becomes huge.
-- **Colour comes from classes, never from `fill=""` or `stroke=""` values.** The classes follow light and dark mode; a literal colour is unreadable in one of them.
+- **Set `width` to the viewBox width.** The diagram then always shows at its drawn size, and on a screen narrower than the diagram the figure scrolls sideways. Without `width` it stretches to fill the column and the text becomes huge.
+- **Keep a diagram no wider than 760,** the width of the text column, or it scrolls sideways on a desktop screen too. Up to about 560 it also fits a tablet without scrolling.
+- **Colour comes from classes, never from `fill=""` or `stroke=""` attributes.** The classes follow light and dark mode; a literal colour is unreadable in one of them. That includes `fill="none"`: `edge` and `frame` already have no fill.
 - **Give every marker an id that is unique on the page,** such as `ah-` plus the figure's id. Two markers with the same id on one page break each other.
 - **Every figure has an `aria-label` and a `<figcaption>`.** The label says what the diagram shows; the caption says what to take from it.
 - **Keep to about a dozen boxes and about twenty arrows.** Beyond that, hand-placed boxes start to overlap and arrows cross text, and nothing reports it. Split a larger diagram into two, or use a table.
@@ -165,7 +166,7 @@ Diagrams are inline SVG, drawn by hand, inside a `<figure>`:
 - **Arrow labels.** Label an arrow when its meaning is not obvious, and leave it bare when the source gives no condition. Put the label about 8px above a horizontal arrow, or about 7px to one side of a vertical one (`text-anchor="end"` on the left). A label must not touch any line; where it has to sit on one, put a `mask` rectangle behind it.
 - **Start and end points** of a state diagram are small circles with class `shape`.
 - **Draw arrows before boxes** in the markup, so that a box covers the end of a line that runs slightly long.
-- **Add `class="scroll"` to the figure** when the diagram is wider than about 560. On a narrow screen it then stops shrinking at 560 and scrolls sideways, so its text stays readable. Do not add it to a narrower diagram, which would be stretched.
+- **Keep everything inside the viewBox,** with a few pixels to spare for strokes. Anything drawn outside it is cut off.
 
 | Class | Use |
 |---|---|

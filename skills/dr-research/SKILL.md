@@ -57,7 +57,8 @@ Say the size in the outline. HTML pages take longer to write than notes, and a f
 ## What makes the research honest
 
 - **A link at the claim.** Every fact that matters to the reader carries a link where it is stated, and each page lists its sources at the end.
-- **Cite only pages you opened in this session.** Never cite from memory, and never cite a page whose content you only know from a search result's summary.
+- **Cite only pages opened in this session.** Never cite from memory, and never cite a page whose content you only know from a search result's summary.
+- **A sub-agent's report is a summary, not the page.** It is enough for background. A claim the answer rests on needs the page's own words: read the page directly, or have the sub-agent quote the passage exactly. List in Gaps what was read only through summaries.
 - **Measured or estimated.** A number either has a source or is marked `(estimate)`. Give version numbers and dates for anything that changes quickly.
 - **Say what is missing.** The home page has a Gaps section: what was not covered, what could not be verified, which sources would not open.
 - **Wording matches the evidence.** No "clearly" or "always" on something the research did not establish.
@@ -67,7 +68,7 @@ Say the size in the outline. HTML pages take longer to write than notes, and a f
 Read `references/pages.md` before writing any page (paths are relative to this skill's directory). It has the frame every page uses, the classes the stylesheet provides, and the rules for diagrams.
 
 - **Folder.** `_project/research/YYYY-MM-DD-short-name/`. The date is today's, taken from the environment, and the short name is a few lowercase words joined by hyphens. The date does not change when the research is added to later. If `_project/research/` does not exist, write to it anyway and mention that `/dr-init` sets the project up.
-- **Stylesheet.** Read `assets/style.css` from this skill's directory and write it, unchanged, to `style.css` at the top of the research folder. Each research folder carries its own copy so that it can be moved or shared whole.
+- **Stylesheet.** Copy `assets/style.css` from this skill's directory, unchanged, to `style.css` at the top of the research folder. A shell copy is the cheapest way; reading the file and writing it with the file tools also works. Each research folder carries its own copy so that it can be moved or shared whole.
 - **Pages.** Plain HTML, linked to that stylesheet, with no scripts and nothing loaded from outside the folder.
 - **Navigation.** Every page links back to the home page and to the pages before and after it in reading order. Write the home page and the chapter overviews last, so that their contents match what was actually written.
 - **Diagrams.** Inline SVG, drawn when a picture explains something better than text would. `references/pages.md` says when and how.
@@ -88,12 +89,13 @@ Research written by the older project-management plugin (folders holding `index.
 ## Check the pages
 
 - **Every link to another page points at a file that exists.** Check with the file-search tool.
-- **Every `<svg>` has `width`, `viewBox` and an `aria-label`,** and sits in a `<figure>` with a caption.
+- **Every `<svg>` has `width`, `viewBox` and an `aria-label`,** sits in a `<figure>` with a caption, and has no `fill=""` or `stroke=""` attributes.
 - **If this session has a browser tool,** open each page that has a diagram, in light and in dark mode, and look at it. Overlapping boxes and arrows that cross text are invisible in the markup. If there is no browser tool, say in the summary that the diagrams were not looked at.
 
 ## Limits
 
-- Research writes inside its own folder under `_project/research/` and nowhere else. It does not change code, plans or other documents.
+- Research changes nothing in the project outside its own folder under `_project/research/`: no code, plans or other documents.
+- Working files, such as pages downloaded to search through, stay out of the project. Put them wherever the user keeps scratch files, or in a temporary folder.
 - It makes no commits. The user reviews and commits the pages.
 - It does not act on what it finds. If the research points to a change, say so and leave the change to a plan.
 

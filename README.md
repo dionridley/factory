@@ -6,7 +6,7 @@ The aim is guardrails without ceremony. A plan states outcomes and acceptance cr
 
 ## Status
 
-Early draft, version 0.1.0. It has been run on throwaway projects and one real project. It is built for Claude Code first. Codex support is planned and not done. The research skill is a first draft and has not yet been run on a real topic.
+Early draft, version 0.1.0. It has been run on throwaway projects and one real project. It is built for Claude Code first. Codex support is planned and not done. The research skill is a first draft and has been run on one real topic.
 
 ## What is in it
 

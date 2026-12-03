@@ -91,6 +91,8 @@ th, td { padding: .5rem .8rem; text-align: left; vertical-align: top; border-bot
 th { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--mut); border-bottom-width: 2px; white-space: nowrap; }
 tbody tr:hover { background: var(--card); }
 td:first-child { font-weight: 600; }
+/* In a table, code breaks only where ordinary text would, so a column is never squeezed to a few letters. */
+th code, td code { overflow-wrap: normal; }
 
 /* ---------- Cards: lists of pages, options side by side ---------- */
 .cards { list-style: none; padding: 0; margin: 1.25rem 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); counter-reset: card; }
@@ -120,12 +122,11 @@ ol.cards > li::before { content: counter(card, decimal-leading-zero); display: b
 
 /* ---------- Figures and diagrams ---------- */
 figure { margin: 1.75rem 0; }
-/* An svg carries width="W" equal to its viewBox width: it shows at that size and shrinks on narrow screens.
-   In a figure with class "scroll" it shrinks no further than 35rem, and the figure scrolls sideways. */
-figure > svg { display: block; max-width: 100%; height: auto; overflow: visible; }
-figcaption { margin-top: .6rem; font-size: .88rem; color: var(--mut); text-wrap: pretty; }
-figure.scroll { overflow-x: auto; }
-figure.scroll > svg { min-width: 35rem; }
+/* An svg carries width="W" equal to its viewBox width and always shows at that size, so its text stays readable.
+   Where the screen is narrower than the diagram, the figure scrolls sideways and the caption stays in view. */
+figure { overflow-x: auto; }
+figure > svg { display: block; max-width: none; height: auto; }
+figcaption { position: sticky; left: 0; margin-top: .6rem; font-size: .88rem; color: var(--mut); text-wrap: pretty; }
 
 svg.dg { font-family: var(--sans); font-size: 13px; }
 .dg text { fill: var(--fg); }
@@ -173,8 +174,12 @@ svg.dg { font-family: var(--sans); font-size: 13px; }
   h1 { font-size: 1.7rem; }
   .pager { grid-template-columns: 1fr; }
   .pager a { grid-column: 1 !important; text-align: left !important; }
+  /* Give each column room to be read; a table with several columns then scrolls sideways. */
+  td { min-width: 10rem; }
 }
 @media print {
   .crumbs, .toc, .pager { display: none; }
   body { max-width: none; }
+  figure { overflow: visible; }
+  figure > svg { max-width: 100%; }
 }
