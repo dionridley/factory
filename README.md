@@ -51,7 +51,7 @@ After editing a skill or agent, start a new session so the change is picked up.
 
 ## Research
 
-Run `/dr-research` with what you want to know. The model shows a short outline of the questions and pages it plans, asks once whether to go ahead, and then works to the end.
+Run `/dr-research` with what you want to know, or ask in plain words for research to be written up and kept. Asked in plain words, Claude Code may first ask you to approve loading the skill. The model shows a short outline of the questions and pages it plans, asks once whether to go ahead, and then works to the end.
 
 The result is a folder under `_project/research/` that you open in a browser, starting at its `index.html`. A narrow question gets a page or two; a broad topic gets a home page, chapters, and links between pages and back to the home page. Pages are plain HTML with one stylesheet beside them: no scripts, nothing loaded from the internet, light and dark mode following your system, and diagrams drawn as SVG. A folder can be moved or shared as it is.
 
