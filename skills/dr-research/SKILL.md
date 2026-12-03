@@ -57,7 +57,7 @@ Say the size in the outline. HTML pages take longer to write than notes, and a f
 ## What makes the research honest
 
 - **A link at the claim.** Every fact that matters to the reader carries a link where it is stated, and each page lists its sources at the end.
-- **Cite only pages opened in this session.** Never cite from memory, and never cite a page whose content you only know from a search result's summary.
+- **Cite only pages opened in this session,** at the address that was opened. Never cite from memory, and never cite a page whose content you only know from a search result's summary.
 - **A sub-agent's report is a summary, not the page.** It is enough for background. A claim the answer rests on needs the page's own words: read the page directly, or have the sub-agent quote the passage exactly. List in Gaps what was read only through summaries.
 - **Measured or estimated.** A number either has a source or is marked `(estimate)`. Give version numbers and dates for anything that changes quickly.
 - **Say what is missing.** The home page has a Gaps section: what was not covered, what could not be verified, which sources would not open.
@@ -68,7 +68,7 @@ Say the size in the outline. HTML pages take longer to write than notes, and a f
 Read `references/pages.md` before writing any page (paths are relative to this skill's directory). It has the frame every page uses, the classes the stylesheet provides, and the rules for diagrams.
 
 - **Folder.** `_project/research/YYYY-MM-DD-short-name/`. The date is today's, taken from the environment, and the short name is a few lowercase words joined by hyphens. The date does not change when the research is added to later. If `_project/research/` does not exist, write to it anyway and mention that `/dr-init` sets the project up.
-- **Stylesheet.** Copy `assets/style.css` from this skill's directory, unchanged, to `style.css` at the top of the research folder. A shell copy is the cheapest way; reading the file and writing it with the file tools also works. Each research folder carries its own copy so that it can be moved or shared whole.
+- **Stylesheet.** Copy `assets/style.css` from this skill's directory, unchanged, to `style.css` at the top of the research folder. Use a shell copy, or read the file and write it with the file tools; either is fine as long as the copy is exact. Each research folder carries its own copy so that it can be moved or shared whole.
 - **Pages.** Plain HTML, linked to that stylesheet, with no scripts and nothing loaded from outside the folder.
 - **Navigation.** Every page links back to the home page and to the pages before and after it in reading order. Write the home page and the chapter overviews last, so that their contents match what was actually written.
 - **Diagrams.** Inline SVG, drawn when a picture explains something better than text would. `references/pages.md` says when and how.
