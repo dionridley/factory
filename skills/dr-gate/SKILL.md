@@ -129,19 +129,23 @@ Skip this part unless the phase you just closed is the last one. When it is:
 1. Re-read every phase's Result. Each finding that was deferred and each item under "Not verified" must now be resolved, or listed for the user as outstanding. Where a deferred finding has since been dealt with, add `; resolved in Phase N` to the end of its line, so it no longer reads as open. Also list for the user any failed criterion or blocking finding you rejected, so they can see where you overruled a reviewer.
 2. Tick each success criterion in the plan that is met (in a spike, each question that is answered), with a few words on how it was confirmed. Leave any that are not met unticked and tell the user.
 3. Write the Retro: what worked, what didn't, and what a future plan should do differently. Short and specific.
-4. If the plan has a "Roadmap update" section, carry it out now; "The roadmap update" below says how. A plan with no such section did not come from a roadmap, and there is nothing to do.
-5. If everything is resolved, with no deferred finding left unmarked, set the plan's `Status` to completed and move the file to `_project/plans/completed/`, changing the date at the start of its file name to today's as you move it (`YYYY-MM-DD-short-name.md`, with the short name unchanged). Use `git mv` when git tracks the file, so the move and the new name are one rename. Then tell the user it is ready to ship. If anything is unresolved, leave the plan where it is and tell the user what is outstanding.
+4. If the `Roadmap` field in the plan's header names a roadmap, make the roadmap update now; "The roadmap update" below says how. A plan whose field reads `none`, or that has no such field, did not come from a roadmap, and there is nothing to do.
+5. If everything is resolved, with no deferred finding left unmarked and the roadmap update made, set the plan's `Status` to completed and move the file to `_project/plans/completed/`, changing the date at the start of its file name to today's as you move it (`YYYY-MM-DD-short-name.md`, with the short name unchanged). Use `git mv` when git tracks the file, so the move and the new name are one rename. Then tell the user it is ready to ship. If anything is unresolved, leave the plan where it is and tell the user what is outstanding.
 
 ### The roadmap update
 
 A plan written from a roadmap names it in the `Roadmap` field of its header and lists, under "Roadmap update", the edits it owes that roadmap. They are made here, with the Retro, so that the roadmap is brought up to date by the same plan that did the work and on the same branch. The roadmap on the default branch then changes when the plan's pull request is merged, and not before.
 
+The roadmap is the record of what is left to build. A milestone it still shows as open will be planned and built a second time, so a plan is not finished until this is done.
+
+- **If the plan names a roadmap and has no "Roadmap update" section, write one first,** just above the Retro. Start it with the roadmap's path and the milestone, then these lines, each as an unticked box: record this plan in the map against its milestone or part; add to the Notes of later milestones what they need to know from this work; set the roadmap's `Status` to `completed` if every milestone is now `done` or `dropped`.
+- **Record the plan in the milestone's Plans cell** as `[short-name] (done YYYY-MM-DD)`, or `B: [short-name] (done YYYY-MM-DD)` for one part of a milestone, leaving the other parts as they are. Set the milestone's status to `done`, or to `part done` while a part remains.
 - **Make each edit the section lists, in the roadmap file, and tick its line** with a few words on what you wrote. A line whose condition does not hold, such as completing the roadmap while milestones remain, is ticked and marked `does not apply`, with the reason.
 - **Make them whether or not the plan is staying open.** If the plan has anything unresolved, also add a line to this milestone's own Notes naming what is outstanding, so that the roadmap does not claim more than the plan does.
 - **Notes are added to, never rewritten.** Start each note with the plan's short name, for example `(sync-engine) the sync endpoint returns 202 and finishes in the background`. Write what a later milestone's planner needs and would not find out quickly from the code.
 - **Change nothing else in the roadmap.** Its destination, requirements, other milestones and their order belong to the user and the `dr-roadmap` skill. If the work showed that a later milestone is wrong, say so in that milestone's Notes and tell the user when you report.
 - **Update the roadmap's `Updated` date.**
-- **If the roadmap file cannot be found** at the path the plan gives, do not guess at another file. Leave the lines unticked and tell the user.
+- **If the roadmap file cannot be found** at the path the plan gives, or its map has no such milestone, do not guess at another file. Leave the lines unticked, leave the plan in `in_progress/`, and tell the user.
 
 ## 8. Commit the phase
 
@@ -166,7 +170,7 @@ Sometimes more work is needed once every phase is closed: the user chooses to fi
 - **Do the work, then close the phase with this skill as usual.** It is now the final phase, so it is reviewed. Tell the two reviewers that it is a follow-up and that the earlier phases were reviewed when they closed; they review this phase’s changes, which are the uncommitted ones. The built-in code review is not repeated for a follow-up unless the change is substantial.
 - **Mark what it settles.** In the earlier Result, add `; resolved in Phase N` to the end of each deferred finding this phase deals with. That marker is the only edit made to a closed phase.
 - **Finish the plan again.** Part 7 applies once more. Add to the existing Retro; do not rewrite it. If the plan has a roadmap update, add to the roadmap's Notes whatever the follow-up changed, including a line saying that something recorded there as outstanding is now resolved.
-- **A roadmap update that was missed is not new work.** If shipping finds lines under "Roadmap update" still unticked and nothing else is left to do, make the update as part 7 describes, with no follow-up phase. Commit the plan file and the roadmap file alone, with the subject `Roadmap update (plan [short-name])` and no body.
+- **A roadmap update that was missed is not new work.** Shipping checks for it and offers to make it there, in its close-out commit. If the user asks for it outside shipping, make the update as part 7 describes, with no follow-up phase. Commit the plan file and the roadmap file alone, with the subject `Roadmap update (plan [short-name])` and no body.
 
 ## Carrying on
 

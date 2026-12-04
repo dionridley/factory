@@ -80,7 +80,7 @@ The table under Milestones is the record of what is finished. Keep one row per m
 Three hands write to a roadmap, and each has its own part:
 
 - **This skill, with the user,** writes and changes everything a roadmap says about the work.
-- **A plan, when its final phase closes,** makes the edits listed in its own "Roadmap update" section: it marks itself done in the map and adds notes for later milestones. The `dr-gate` skill does that; nothing else in the roadmap is touched while a plan is carried out.
+- **A plan, when its final phase closes,** makes the edits listed in its own "Roadmap update" section: it marks itself done in the map and adds notes for later milestones. The `dr-gate` skill does that, and `dr-ship` checks it and offers to make the update if it was missed. Nothing else in the roadmap is touched while a plan is carried out or shipped.
 - **The user decides when hand work is done.** Never mark a milestone done on your own judgment.
 
 ## Changing a roadmap
@@ -106,7 +106,7 @@ If every milestone is now `done` or `dropped`, set the roadmap's `Status` to `co
 
 ## Where a roadmap stands
 
-Read the map, then search the three plan folders for plans whose header names this roadmap. Report each milestone in a line: done, and by which plan; being planned or built, by which plan and in which folder; ready to plan; waiting, and on what. Say which milestone is next. Change nothing.
+Read the map, then search the three plan folders for plans whose header names this roadmap. Report each milestone in a line: done, and by which plan; being planned or built, by which plan and in which folder; ready to plan; waiting, and on what. Say which milestone is next. If a plan in `completed/` has a milestone that the map does not record as done, say that the roadmap is out of date and that running `/dr-ship` on that plan's branch puts it right. Change nothing.
 
 ## Limits
 

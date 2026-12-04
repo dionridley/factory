@@ -58,7 +58,7 @@ A roadmap holds what more than one plan needs and no more: the destination, the 
 
 1. **Approve the roadmap.** It starts as a draft. Tell the model it is approved, and its status becomes `in_progress`. Plans are written only from an approved roadmap.
 2. **Plan the next milestone.** Run `/dr-plan next milestone`. The model takes the first milestone that is not done, whose dependencies are done and that no plan already has, reads the roadmap, and writes a plan for that one piece.
-3. **Run and ship the plan as usual.** The plan lists what it owes the roadmap. When its final phase closes, the model marks the milestone done in the map and leaves notes for the milestones after it, in the same commit as the Retro. `/dr-ship` checks that this was done and stops if it was not. The roadmap on your default branch changes when you merge the pull request.
+3. **Run and ship the plan as usual.** The plan lists what it owes the roadmap. When its final phase closes, the model marks the milestone done in the map and leaves notes for the milestones after it, in the same commit as the Retro. `/dr-ship` checks that this was done. If it was not, it offers to do it there and then, and warns against shipping without it, because a milestone the roadmap still shows as open gets planned a second time. The roadmap on your default branch changes when you merge the pull request.
 4. **Repeat** until every milestone is done.
 
 A milestone is usually one plan. It can be two, each named in the roadmap, and it can be work you do by hand, such as a design, that later milestones wait for. You tell the model when hand work is finished. To change a roadmap, or to ask where one stands, use `/dr-roadmap` again.

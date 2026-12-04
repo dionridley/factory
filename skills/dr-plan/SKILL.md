@@ -62,6 +62,8 @@ A roadmap, in `_project/roadmaps/`, cuts a large body of work into milestones. E
 - no plan already has it. Search all three plan folders for the roadmap's file name and read the `Roadmap` field of each plan that has it. For a milestone with parts, look for the first part no plan has;
 - no question listed as blocking it is still open.
 
+**If a plan in `completed/` has a milestone that the map does not record as done, the roadmap is out of date.** That plan's roadmap update was not made. Do not plan the milestone again, and do not go on to a later one, which would be planned without the notes that update should have left. Stop, name the plan and the milestone, and tell the user that running `/dr-ship` on that plan's branch, or asking for its roadmap update to be made, puts the roadmap right.
+
 A milestone marked `by hand` is not planned. If the next milestone in line is one, or waits on one, say that the roadmap is waiting on the user and stop. Tell the user which milestone you took and why, in a line.
 
 **Read** the whole roadmap, then the milestone's own entry and its Notes, which earlier plans wrote for it. Besides the three most recent completed plans, read the Learnings of the three most recent completed plans that came from this roadmap. Do not read the plans of other milestones in full.
@@ -72,7 +74,7 @@ A milestone marked `by hand` is not planned. If the next milestone in line is on
 - **The plan supplies the detail.** The roadmap gives the outcome and the requirements the milestone delivers. The acceptance criteria, and the design behind them, are written here, against the code as it stands now.
 - **Success criteria come from the milestone:** its "Done when" and the requirements it delivers, which the plan names by number.
 - **Fill in the `Roadmap` field** in the plan's header: the roadmap's path, then the milestone, as `M3`, or `M4 part B` for one part of a milestone. Other skills search for this field, so keep to that form.
-- **Write the "Roadmap update" section.** It lists every edit this plan must make to the roadmap when its final phase closes, so that the duty is recorded with the plan and finished with it. The template has the usual lines. Add anything specific that came up while planning, such as a question under Not yet specified that this milestone was expected to settle.
+- **Write the "Roadmap update" section.** It names the roadmap and the milestone again, says that the plan is not ready to ship until the update is made, and lists every edit this plan must make to the roadmap when its final phase closes, so that the duty is recorded with the plan and finished with it. The template has the wording and the usual lines. Add anything specific that came up while planning, such as a question under Not yet specified that this milestone was expected to settle.
 - **Do not edit the roadmap now.** The plan's header is what shows the milestone is taken.
 
 **If the milestone is the wrong size or shape, stop and say so.** It may need far more than one plan, depend on something that is not done, or no longer make sense given what has been built. Do not quietly plan part of it, and do not re-cut the roadmap yourself. The roadmap changes through the `dr-roadmap` skill, in front of the user.

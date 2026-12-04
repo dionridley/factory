@@ -80,7 +80,11 @@
 
 ## Roadmap update
 
-[Only for a plan written from a roadmap; drop the section otherwise. These are the edits this plan makes to its roadmap. `dr-gate` makes them when the final phase closes and ticks each line.]
+[Only for a plan written from a roadmap; drop the section otherwise. Keep the two paragraphs below in the plan, with the path and milestone filled in.]
+
+Roadmap: `_project/roadmaps/YYYY-MM-DD-short-name.md`, [M3 | M4 part B]
+
+This plan owes its roadmap the edits below, and it is not finished, and not ready to ship, until every line is ticked. `dr-gate` makes them when the final phase closes. `dr-ship` checks them, because a roadmap that does not record this work will have it planned a second time.
 
 - [ ] In the map, record this plan against [M3 | part B of M4] as `[short-name] (done YYYY-MM-DD)`, and set the milestone's status to [`done` | `part done`, because part [letter] remains].
 - [ ] Add to the Notes of each later milestone what it needs to know from this work: an interface that came out different from what was expected, a decision made on the way, something left undone. If there is nothing, say so here.

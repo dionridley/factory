@@ -37,7 +37,7 @@ A roadmap cuts a body of work too big for one plan into milestones. Each milesto
 1. **Plan only from a roadmap whose `Status` is `in_progress`.** A roadmap's standing is that line in its header, not a folder.
 2. **If asked to plan from a draft roadmap,** explain that it has to be approved first, offer to set its status to `in_progress`, and wait for explicit confirmation.
 3. **Never move or rename a roadmap file.** Plans and other documents link to it by its path.
-4. **Change what a roadmap says only through the `dr-roadmap` skill.** While carrying out a plan, the only edits to its roadmap are the ones listed under "Roadmap update" in the plan, which `dr-gate` makes when the final phase closes.
+4. **Change what a roadmap says only through the `dr-roadmap` skill.** While carrying out a plan, the only edits to its roadmap are the ones listed under "Roadmap update" in the plan, which `dr-gate` makes when the final phase closes. A plan from a roadmap is not finished until they are made, and `/dr-ship` offers to make them if they were missed.
 5. **Never mark a milestone done on your own judgment.** A plan marks its own milestone when it finishes; the user says when work done by hand is finished.
 
 Commands: `/dr-roadmap` creates or changes a roadmap, `/dr-plan` creates or changes a plan, `/dr-gate` closes a phase, `/dr-ship` ships a finished plan, `/dr-research` researches a topic or adds to earlier research, and `/dr-init` sets up or refreshes this section.
