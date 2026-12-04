@@ -8,7 +8,7 @@ The readers are reviewers who have not seen the plan. Tell them what changed and
 
 Cover, in this order:
 
-1. **Summary.** What this change does and why, in a few sentences.
+1. **Summary.** What this change does and why, in a few sentences. If the plan came from a roadmap, say which milestone of which roadmap this delivers, in one line, with the roadmap's path.
 2. **What changed.** Grouped by feature or component, not by phase number.
 3. **How it was checked.** The Definition of Done results and the independent review: which reviewers ran, what they found, and what was done about it. Reviewers should see findings that were rejected or shipped open, with the reason.
 4. **Notes for reviewers.** Deviations from the plan, anything not verified, breaking changes, and follow-up work.

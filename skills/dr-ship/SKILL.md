@@ -69,6 +69,7 @@ These hold up shipping until the user finishes them or chooses to ship anyway:
 - A success criterion that is not ticked.
 - A question still listed under Blocking.
 - A Definition of Done command that fails now.
+- A roadmap update that is not done. This applies only to a plan with a "Roadmap update" section. Each line there must be ticked, and the roadmap must bear the ticks out: open the roadmap named in the plan's `Roadmap` field and confirm that the milestone's row in the map records this plan as done. A tick with no matching edit counts as not done. Shipping checks the roadmap and never writes to it.
 
 These are shown to the user and do not hold up shipping:
 
@@ -101,6 +102,7 @@ READINESS
   [mark] Success criteria     [n] of [total]
   [mark] Blocking questions   none | [n]
   [mark] Retro                written | will draft
+  [mark] Roadmap update       done, [milestone] of [roadmap short name] | NOT DONE: [n] lines | no roadmap
 
 SHIP PLAN
   Branch      [branch]
@@ -128,7 +130,7 @@ If the user's request carried an adjustment (skip the push, leave the pull reque
 
 **When something holds up shipping, ask one short question,** with a structured question tool if one is available and in plain text if not. All the detail is in the report; do not repeat it in the question. Offer: Ship anyway, Finish first, Adjust, or Abort.
 
-"Adjust" means the user changes something (include a named uncommitted file, skip the push, leave the pull request alone); apply it, print the report again and ask again. "Finish first" and "Abort" both stop here with nothing changed. For "Finish first", list what is left to do. Any work that follows goes into the plan as a follow-up phase, so load the `dr-gate` skill before changing anything; it explains how.
+"Adjust" means the user changes something (include a named uncommitted file, skip the push, leave the pull request alone); apply it, print the report again and ask again. "Finish first" and "Abort" both stop here with nothing changed. For "Finish first", list what is left to do. Any work that follows goes into the plan as a follow-up phase, so load the `dr-gate` skill before changing anything; it explains how. A roadmap update that is not done is the one exception: it needs no follow-up phase, and `dr-gate` says how to make it and commit it.
 
 Nothing in part 4 needs a further approval. Do not ask again.
 
@@ -136,7 +138,7 @@ Nothing in part 4 needs a further approval. Do not ask again.
 
 **Close out the plan.** Make every plan edit now, so it travels in one commit.
 
-- If the user chose "Ship anyway", add a section named `## Shipped with open items` above the Retro, with today's date and one line for each item that was holding up shipping, quoted from the plan. If the user gave reasons, record them.
+- If the user chose "Ship anyway", add a section named `## Shipped with open items` above the Retro, with today's date and one line for each item that was holding up shipping, quoted from the plan. If the user gave reasons, record them. A roadmap update that was not done is one of those items; the roadmap stays as it is, and the closing report says that it is out of date.
 - If the Retro is empty, draft it from the phase Results: what worked, what didn't, and what a future plan should do differently. Do not invent details the plan does not support.
 - If the plan is still in `in_progress/`, move it to `_project/plans/completed/` with `git mv` and set its `Status` to completed. Change the date at the start of its file name to today's in the same `git mv` (`YYYY-MM-DD-[short-name].md`, with the short name unchanged). A plan that is already in `completed/` keeps the name it has.
 - Commit only the plan file, in one commit, with the message `Close out (plan [short-name])`. `git mv` has already staged the move, so stage the plan at its new path and nothing else; the old path no longer exists. If nothing changed, make no commit. If git ignores the plan file, edit and move it on disk and make no commit.
@@ -160,6 +162,7 @@ PLAN SHIPPED
 Plan:    [name], now at _project/plans/completed/[file]
 Branch:  [branch], [pushed to origin | not pushed: reason]
 PR:      [created URL | updated URL | not created: reason]
+Roadmap: [milestone] of [roadmap short name], [done | part done]; next is [milestone | nothing, the roadmap is completed] | OUT OF DATE: update not made | none
 Open:    [n] items shipped open | none
 Left out: [n] uncommitted files, not in the pull request | nothing
 
