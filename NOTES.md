@@ -88,7 +88,7 @@ Decided on 2026-12-03, after research into how people write specs and manage mil
 - **A roadmap can hold work done by hand,** such as a design made in a design tool, that later milestones wait on. It can also record work that already exists when the roadmap is written.
 - **Requirements are numbered, and each names its milestone.** There is no rule that the list be short: "I can see cases where the requirements list might be large for a roadmap."
 - **What a plan must write back to its roadmap is listed in the plan,** "so it doesn't ever get lost and is documented as a set", in the way the Retro is part of the plan. It is done when the final phase closes. `dr-ship` only checks it, and a missing update holds up shipping.
-- **A roadmap needs no approval step of its own beyond approving each plan,** but it has a status.
+- **A roadmap has no review step of its own; each plan written from it is approved by itself.** It does have a status, and it starts as a draft. The user says when it is approved, and plans are written only from an approved roadmap.
 - **Status lives in the roadmap's header, not in folders.** The user first leaned towards `draft/`, `in_progress/` and `completed/` folders like plans, then chose one place for the file because many documents link to a roadmap.
 - **Roadmap files are dated with the day they were created,** so that the folder shows which is newest. The date never changes.
 - **A project is a repository, and it can hold any number of roadmaps.** A plan does not need one.
@@ -231,7 +231,8 @@ Decided on 2026-12-01 and 2026-12-02, after research into the "HTML instead of m
   - *`/factory:dr-plan next milestone` after part A.* It took M2 part B, then wrote no plan. It timed the existing search, found that the plain scan already met the one-second requirement except for long notes, saw that a saved index would conflict with the roadmap's one-file constraint, and stopped with two ways to change the roadmap through `/dr-roadmap`. This is the "wrong size or shape" stop, not arranged by the fixture. It saved its timing scripts in the user's scratch folder.
   - *`/factory:dr-roadmap where does the notes search roadmap stand?`* It reported each milestone in a table (done and by which plan, part done, ready but by hand, waiting), named part B as next, changed nothing, and added that the finished plan's commit was not yet merged.
   - In three of the runs the model first tried to read a skill's template with a shell `cat` or `tail` together with project files, which Claude Code blocked, and then read it with the Read tool.
-  - One run of each, on a toy project. The nine runs cost about $6.40 in all. The fixture, scripts and event streams are outside this repository.
+  - *`/factory:dr-plan` with a small request that belongs to no roadmap,* in the project with a roadmap in progress. It wrote an ordinary plan with `Roadmap: none` and no "Roadmap update" section, and did not attach the work to a milestone.
+  - One run of each, on a toy project. The ten runs cost about $6.80 in all. The fixture, scripts and event streams are outside this repository.
 - Agent definitions load once per session. Start a fresh session after editing an agent file.
 - A test project's `AGENTS.md` still carries the old Task Completion Protocol, which tells the model to tick task checkboxes. It conflicts with the new plan shape and needs replacing in that project.
 - The old `project-management:plan-verifier` expects Tasks and Verification blocks. Do not point it at a new-shape plan.
