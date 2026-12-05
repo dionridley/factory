@@ -140,7 +140,7 @@ If the user's request carried an adjustment (skip the push, leave the pull reque
 
 Some rules for that question:
 
-- **It stands apart from the other one.** If the roadmap update is the only thing holding up shipping, it is the only question. If other things hold it up too, ask both in one call. "Ship anyway" never covers the roadmap; only the third choice above leaves it out of date.
+- **It stands apart from the other one.** If the roadmap update is the only thing holding up shipping, it is the only question. If other things hold it up too, ask both in one call. "Ship anyway" never covers the roadmap; only the third choice above leaves it out of date. A stop on either question ("Finish first", "Abort" or "Stop") stops everything with nothing changed, and the update is made only if shipping goes on.
 - **A request that already answers it is not asked again.** If the user said to make the roadmap update when they asked to ship, show it in the report's Close-out row and make it. A request to ship without the update is not taken that way: ask, so that the user sees what it costs.
 - **If the update cannot be made here,** because the roadmap file is not at the path the plan gives or its map has no such milestone, say so, do not guess at another file, and offer only the other two choices.
 

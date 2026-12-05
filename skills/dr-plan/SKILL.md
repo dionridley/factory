@@ -62,7 +62,7 @@ A roadmap, in `_project/roadmaps/`, cuts a large body of work into milestones. E
 - no plan already has it. Search all three plan folders for the roadmap's file name and read the `Roadmap` field of each plan that has it. For a milestone with parts, look for the first part no plan has;
 - no question listed as blocking it is still open.
 
-**If a plan in `completed/` has a milestone that the map does not record as done, the roadmap is out of date.** That plan's roadmap update was not made. Do not plan the milestone again, and do not go on to a later one, which would be planned without the notes that update should have left. Stop, name the plan and the milestone, and tell the user that running `/dr-ship` on that plan's branch, or asking for its roadmap update to be made, puts the roadmap right.
+**If a plan in `completed/` names a milestone, and that milestone's Plans cell in the map does not show the plan's short name with `(done ...)`, the roadmap is out of date.** That plan's roadmap update was not made. A milestone that reads `part done` with the plan named in its cell is in order; go on to its next part. Do not plan the milestone again, and do not go on to a later one, which would be planned without the notes that update should have left. Stop, name the plan and the milestone, and tell the user that running `/dr-ship` on that plan's branch, or asking for its roadmap update to be made, puts the roadmap right.
 
 A milestone marked `by hand` is not planned. If the next milestone in line is one, or waits on one, say that the roadmap is waiting on the user and stop. Tell the user which milestone you took and why, in a line.
 

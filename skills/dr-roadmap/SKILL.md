@@ -106,7 +106,7 @@ If every milestone is now `done` or `dropped`, set the roadmap's `Status` to `co
 
 ## Where a roadmap stands
 
-Read the map, then search the three plan folders for plans whose header names this roadmap. Report each milestone in a line: done, and by which plan; being planned or built, by which plan and in which folder; ready to plan; waiting, and on what. Say which milestone is next. If a plan in `completed/` has a milestone that the map does not record as done, say that the roadmap is out of date and that running `/dr-ship` on that plan's branch puts it right. Change nothing.
+Read the map, then search the three plan folders for plans whose header names this roadmap. Report each milestone in a line: done, and by which plan; being planned or built, by which plan and in which folder; ready to plan; waiting, and on what. Say which milestone is next. If a plan in `completed/` names a milestone whose Plans cell does not show that plan's short name with `(done ...)`, say that the roadmap is out of date and that running `/dr-ship` on that plan's branch puts it right. Change nothing.
 
 ## Limits
 
